@@ -2,840 +2,1278 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Speechcraft: A Rhetoric Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speechcraft: Rhetorical Analysis for AP Language</title>
+<meta name="description" content="A rhetorical analysis game for AP Language and Composition: twelve American speeches from 1920 to 2020.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#EEF1F5;--surface:#FFFFFF;--ink:#1C2541;--muted:#57607A;--line:#CDD3DE;
-  --velvet:#8C1C3B;--velvet-soft:#F4E3E8;--brass:#A87A22;--brass-soft:#F3E8CF;
-  --teal:#2A6A6E;--teal-soft:#DCECED;--on-accent:#FFFFFF;
-  color-scheme:light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f2f4f7; --surface:#ffffff; --ink:#1b2535; --muted:#566175; --line:#d5dae3;
+  --gold:#b77f06; --gold-soft:#fbecc4; --blue:#2952b8; --blue-soft:#e3eafb;
+  --good:#1f6e4a; --good-soft:#dff1e7; --bad:#a3372f; --bad-soft:#f8e3e1;
+  --serif:'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+  --sans:'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#121829;--surface:#1B2338;--ink:#E7EAF2;--muted:#9EA7BD;--line:#313B56;
-    --velvet:#E67E96;--velvet-soft:#3A1F2B;--brass:#DDB25C;--brass-soft:#3A3120;
-    --teal:#76C6C9;--teal-soft:#173538;--on-accent:#121829;
-    color-scheme:dark;
+  :root{
+    --bg:#11171f; --surface:#19212d; --ink:#e7ebf1; --muted:#a2acbb; --line:#2c3746;
+    --gold:#f0b53a; --gold-soft:#3b2f12; --blue:#8aa9f2; --blue-soft:#1f2b45;
+    --good:#72d1a2; --good-soft:#15322a; --bad:#f28d84; --bad-soft:#3a1e1c;
+    color-scheme: dark;
   }
 }
-:root[data-theme="dark"]{
-  --bg:#121829;--surface:#1B2338;--ink:#E7EAF2;--muted:#9EA7BD;--line:#313B56;
-  --velvet:#E67E96;--velvet-soft:#3A1F2B;--brass:#DDB25C;--brass-soft:#3A3120;
-  --teal:#76C6C9;--teal-soft:#173538;--on-accent:#121829;
-  color-scheme:dark;
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
-.serif{font-family:"Libre Caslon Text",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
 
-/* Header */
-header.top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  padding:1.25rem clamp(1rem,4vw,2.5rem) .75rem;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:baseline;gap:.9rem;flex-wrap:wrap}
-.brand h1{margin:0;font-family:"Libre Caslon Text",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(2rem,5vw,2.9rem);line-height:1;letter-spacing:-.01em}
-.brand p{margin:0;color:var(--muted);font-size:.95rem}
-.score{display:flex;align-items:baseline;gap:.4rem}
-.score b{font-family:"Libre Caslon Text",Georgia,serif;font-size:1.8rem;font-weight:700;color:var(--velvet);font-variant-numeric:tabular-nums}
-.score span{color:var(--muted);font-size:.9rem}
+/* Top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.35rem;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
+.brand span{color:var(--gold)}
+.nav{display:flex;gap:4px}
+.nav a{text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:6px;font-weight:500}
+.nav a[aria-current="page"],.nav a:hover{color:var(--ink);background:var(--bg)}
+.score{margin-left:auto;display:flex;align-items:baseline;gap:10px}
+.score b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.rank{font-family:var(--serif);font-style:italic;color:var(--gold)}
 
-/* Layout */
-.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0;max-width:1240px;margin:0 auto}
-@media (max-width:820px){.wrap{grid-template-columns:1fr}}
+/* Buttons */
+.btn{display:inline-block;border:1px solid var(--line);background:var(--surface);padding:10px 18px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn.primary:hover{opacity:.9}
+.btn.quiet{border-color:transparent;background:transparent;color:var(--muted);padding-left:0}
 
-/* Rail (chronological timeline of speeches) */
-nav.rail{border-right:1px solid var(--line);padding:1.25rem 0}
-nav.rail h2{font-size:.85rem;font-weight:600;color:var(--muted);margin:0 1.25rem .5rem}
-nav.rail ol{list-style:none;margin:0;padding:0}
-nav.rail button{display:grid;grid-template-columns:3.6rem 1fr;gap:.6rem;align-items:baseline;width:100%;text-align:left;
-  background:none;border:0;border-left:3px solid transparent;padding:.65rem 1.25rem .65rem 1rem;cursor:pointer}
-nav.rail button:hover{background:var(--surface)}
-nav.rail button[aria-current="true"]{border-left-color:var(--velvet);background:var(--surface)}
-.yr{font-family:"Libre Caslon Text",Georgia,serif;font-size:1.15rem;color:var(--velvet);font-variant-numeric:oldstyle-nums}
-.who{font-weight:500;line-height:1.25}
-.pips{display:flex;gap:4px;margin-top:.35rem}
-.pip{width:18px;height:4px;border-radius:2px;background:var(--line)}
-.pip.on{background:var(--teal)}
-@media (max-width:820px){
-  nav.rail{border-right:0;border-bottom:1px solid var(--line);padding:.75rem 0}
-  nav.rail ol{display:flex;overflow-x:auto;padding:0 .75rem;gap:.25rem}
-  nav.rail li{flex:0 0 auto}
-  nav.rail button{grid-template-columns:auto;border-left:0;border-bottom:3px solid transparent;padding:.5rem .75rem;gap:.1rem}
-  nav.rail button[aria-current="true"]{border-bottom-color:var(--velvet)}
-  nav.rail h2{display:none}
-}
+/* Home */
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:end;padding:64px 0 48px}
+.hero-q{margin:0}
+.hero-q p{font-family:var(--serif);font-size:clamp(1.7rem,3.6vw,2.9rem);line-height:1.22;margin:0 0 18px;letter-spacing:-.01em;max-width:24ch}
+.hero-q p::before{content:"“";color:var(--gold)}
+.hero-q p::after{content:"”";color:var(--gold)}
+.hero-q footer{color:var(--muted);font-size:1rem}
+.lede{font-size:1.1rem;margin:0 0 20px;max-width:36ch}
+.hero-side .btn{margin:0 8px 8px 0}
+h2{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin:0 0 6px}
+.section{padding:24px 0 64px}
 
-main{padding:1.5rem clamp(1rem,4vw,2.75rem) 3rem;min-width:0}
+.timeline{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));row-gap:22px}
+.timeline li{position:relative;padding-top:34px;display:flex}
+.timeline li::before{content:"";position:absolute;top:13px;left:0;right:0;height:2px;background:var(--line)}
+.timeline li::after{content:"";position:absolute;top:7px;left:16px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--ink)}
+.timeline li.w::after{border-color:var(--gold);background:var(--gold)}
+.tl{flex:1;display:flex;flex-direction:column;gap:2px;margin-right:12px;padding:14px 16px 16px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:178px}
+.tl:hover{border-color:var(--ink)}
+.tl .yr{font-family:var(--serif);font-size:1.6rem;line-height:1}
+.tl .who{font-weight:600;margin-top:8px}
+.tl .ttl{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:.95rem;line-height:1.35}
+.segs{display:flex;gap:4px;margin-top:auto;padding-top:12px}
+.segs i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.segs i.on{background:var(--good)}
+.tl .pts{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:18px;font-size:.88rem;color:var(--muted);margin-top:4px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid var(--ink)}
+.legend .lw::before{background:var(--gold);border-color:var(--gold)}
 
-/* Speech stage */
-.stage{max-width:46rem}
-.stage .anniv{display:inline-block;background:var(--brass-soft);color:var(--ink);border-radius:4px;padding:.15rem .5rem;font-size:.85rem;margin-bottom:.75rem}
-.stage blockquote{margin:0;font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(1.12rem,2.2vw,1.32rem);line-height:1.7}
-.stage blockquote p{margin:0 0 .9rem;text-wrap:pretty}
-.stage .gap{color:var(--muted);margin:-.3rem 0 .6rem}
-.cite{color:var(--muted);font-size:.95rem;margin:.25rem 0 .5rem}
-.cite strong{color:var(--ink);font-weight:600}
-details.about{margin:.5rem 0 0;font-size:.95rem;max-width:40rem}
-details.about summary{cursor:pointer;color:var(--teal);font-weight:500}
-details.about p{margin:.5rem 0 0;color:var(--muted)}
+/* Speech page */
+.back{display:inline-block;margin:24px 0 8px;color:var(--muted);text-decoration:none;font-weight:500}
+.back:hover{color:var(--ink)}
+.sp-head{padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.sp-meta{margin:0;color:var(--muted);font-weight:500}
+.sp-meta .yr-badge{font-family:var(--serif);font-size:1.1rem;color:var(--gold);margin-right:6px}
+.sp-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.15;margin:6px 0 10px;letter-spacing:-.01em}
+.ctx{max-width:70ch;margin:0}
+.sp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:40px;align-items:start;padding-bottom:72px}
+.excerpt{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px 28px}
+.excerpt p{font-family:var(--serif);font-size:1.06rem;line-height:1.75;margin:0 0 1em}
+.excerpt p.gap{text-align:center;color:var(--muted);margin:.2em 0 .8em}
+.excerpt .src{font-family:var(--sans);font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:8px;line-height:1.45}
+mark{background:none;color:inherit;transition:background .25s}
+mark.on{background:var(--gold-soft);box-shadow:0 2px 0 var(--gold);border-radius:2px}
 
-/* Tabs */
-.tabs{display:flex;gap:.25rem;margin:2rem 0 0;border-bottom:1px solid var(--line);overflow-x:auto}
-.tabs button{background:none;border:0;padding:.7rem 1rem;cursor:pointer;font-weight:500;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
-.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--velvet)}
-.panel{padding-top:1.5rem;max-width:52rem}
-.lede{color:var(--muted);margin:0 0 1.25rem;max-width:40rem}
+.rounds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:22px}
+.rounds button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;font-size:.88rem;font-weight:600;line-height:1.25}
+.rounds button .rn{font-family:var(--serif);font-size:1.2rem;font-weight:400;color:var(--muted)}
+.rounds button[aria-selected="true"]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
+.rounds button.done .rn{color:var(--good)}
+.rounds button.done .rn::after{content:" ✓";font-family:var(--sans);font-size:.9rem}
+.panel-intro{margin:0 0 18px;color:var(--muted);max-width:62ch}
 
-/* Questions */
-.q{margin:0 0 2rem}
-.q h3{font-size:1.05rem;margin:0 0 .75rem;font-weight:600}
-.opts{display:grid;gap:.5rem}
-.opt{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.7rem .9rem;cursor:pointer;line-height:1.45}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:16px}
+.q.is-done{border-color:var(--good)}
+.q-label{margin:0 0 6px;font-size:.95rem;font-weight:700;color:var(--gold)}
+.q-line{margin:0 0 10px;font-family:var(--serif);font-size:1.05rem;line-height:1.55;border-left:3px solid var(--gold);padding:2px 0 2px 14px}
+.q-text{margin:0 0 14px;font-weight:500}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;line-height:1.4}
 .opt:hover:not(:disabled){border-color:var(--ink)}
 .opt:disabled{cursor:default}
-.opt.right{border-color:var(--teal);background:var(--teal-soft)}
-.opt.wrong{border-color:var(--velvet);background:var(--velvet-soft)}
-.opt .fb{display:block;font-size:.9rem;color:var(--muted);margin-top:.35rem}
-.why{margin:.75rem 0 0;padding:.75rem .9rem;border-left:3px solid var(--teal);background:var(--surface);font-size:.95rem}
-.why.miss{border-left-color:var(--velvet)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:0 0 .9rem}
-@media (max-width:600px){.pair{grid-template-columns:1fr}}
-.pair figure{margin:0;padding:.8rem .9rem;border-radius:6px;background:var(--surface);border:1px solid var(--line)}
-.pair figcaption{font-size:.82rem;font-weight:600;color:var(--muted);margin-bottom:.3rem}
-.pair .orig{border-color:var(--brass)}
-.pair blockquote{margin:0;font-family:"Libre Caslon Text",Georgia,serif;font-size:1.02rem;line-height:1.55}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--ink);text-decoration:line-through;text-decoration-color:var(--bad)}
+.opt.right{background:var(--good-soft);border-color:var(--good);font-weight:600}
+.fb p{margin:12px 0 0;line-height:1.5}
+.fb .ok{color:var(--good);font-weight:700}
+.fb .no{color:var(--bad);font-weight:700}
+@media (prefers-reduced-motion:no-preference){.fb p{animation:rise .3s ease}@keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
 
-/* Mixing board */
-.board{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem 1.1rem;margin:0 0 1.25rem}
-.board-head{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem}
-.board-head h3{margin:0;font-size:1.05rem}
-.board-btns{display:flex;gap:.4rem;flex-wrap:wrap}
-.channel{display:grid;grid-template-columns:6.5rem 1fr;gap:.25rem 1rem;align-items:center;padding:.7rem 0 .7rem .75rem;border-top:1px solid var(--line);border-left:3px solid transparent}
-.channel.changed{border-left-color:var(--velvet)}
-.channel label{font-weight:600;font-size:.92rem}
-.channel output{grid-column:2;font-family:"Libre Caslon Text",Georgia,serif;font-size:1.02rem}
-.channel .orig-tag{color:var(--muted);font-size:.85rem;font-family:"Work Sans",system-ui,sans-serif}
-@media (max-width:520px){.channel{grid-template-columns:1fr}.channel output{grid-column:1}}
-input[type=range]{grid-column:2;-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer;margin:0}
-@media (max-width:520px){input[type=range]{grid-column:1}}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;
-  background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px calc(100%/6)),var(--bg);border:1px solid var(--line)}
-input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--bg);border:1px solid var(--line)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:28px;margin-top:-11px;border-radius:3px;
-  background:linear-gradient(var(--brass) 0 45%,var(--ink) 45% 55%,var(--brass) 55%);border:1px solid var(--ink)}
-input[type=range]::-moz-range-thumb{width:16px;height:28px;border-radius:3px;background:linear-gradient(var(--brass) 0 45%,var(--ink) 45% 55%,var(--brass) 55%);border:1px solid var(--ink)}
+label.field{display:block;font-weight:600;margin:16px 0 6px}
+textarea{width:100%;font:inherit;font-size:1rem;line-height:1.6;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;resize:vertical}
+textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px var(--blue-soft)}
+input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;width:min(320px,100%)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.msg{font-weight:600;color:var(--good)}
 
-.tips{margin:0 0 1.25rem;padding:0;list-style:none;display:grid;gap:.5rem}
-.tips li{padding:.6rem .85rem;background:var(--brass-soft);border-radius:6px;font-size:.94rem}
-.tips b{font-weight:600}
-.target{font-family:"Libre Caslon Text",Georgia,serif;font-size:1.1rem;padding:.8rem 1rem;border-left:3px solid var(--brass);background:var(--surface);margin:0 0 1rem}
-.brief{background:var(--ink);color:var(--bg);border-radius:8px;padding:.85rem 1rem;margin:0 0 1rem;font-size:.95rem}
-.brief b{color:var(--brass)}
+/* Imitation lab */
+.twists{display:grid;gap:8px}
+.twist{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+.twist input{grid-row:span 2;margin-top:4px;accent-color:var(--ink)}
+.twist:has(input:checked){border-color:var(--ink);box-shadow:inset 3px 0 0 var(--gold)}
+.tw-kind{font-weight:700;font-size:.9rem;color:var(--gold)}
+.tw-text{line-height:1.45}
+.lab-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:6px}
+.lab-grid .check{order:-1}
+.check ul{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.check{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;align-self:start;margin-top:16px}
+.check h4{margin:0 0 8px;font-size:.95rem}
+.check ul{list-style:none;margin:0;padding:0;display:grid;gap:10px 18px}
+.check li label{display:grid;grid-template-columns:auto 1fr;gap:8px;cursor:pointer;font-size:.9rem;line-height:1.35}
+.check li strong{display:block;font-weight:600}
+.check li em{color:var(--muted);font-family:var(--serif);font-size:.85rem}
+.check li.auto.hit strong{color:var(--good)}
+.check input{accent-color:var(--good);margin-top:3px}
+.tag{font-size:.72rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:1px}
+.meter{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
 
-label.field{display:block;font-weight:600;margin:1rem 0 .35rem}
-.hint{font-weight:400;color:var(--muted);font-size:.88rem}
-textarea,input[type=text]{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem;line-height:1.5}
-textarea{min-height:7rem;resize:vertical}
-textarea.serif{font-family:"Libre Caslon Text",Georgia,serif;font-size:1.05rem}
-.count{font-size:.85rem;color:var(--muted);margin-top:.25rem}
+.cadence{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cadence h4{margin:0 0 2px;font-size:.92rem}
+.cadence p{margin:0 0 10px;font-size:.82rem;color:var(--muted)}
+.cad-row{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:end;margin-top:6px}
+.cad-row span{font-size:.8rem;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:54px;border-bottom:1px solid var(--line);overflow:hidden}
+.bars i{flex:0 0 9px;background:var(--ink);border-radius:2px 2px 0 0;min-height:3px}
+.bars.you i{background:var(--gold)}
+.bars .empty{font-size:.8rem;color:var(--muted);align-self:center}
 
-.checks{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.45rem}
-.checks li{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem}
-.lamp{flex:0 0 14px;height:14px;border-radius:50%;margin-top:.3rem;border:2px solid var(--line);background:transparent;transition:background .2s,border-color .2s}
-.lamp.on{background:var(--teal);border-color:var(--teal)}
-.checks input[type=checkbox]{width:18px;height:18px;margin:.15rem 0 0;accent-color:var(--teal)}
+details.model{margin-top:20px;background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:12px 16px}
+details.model summary{cursor:pointer;font-weight:600}
+details.model .m-text{font-family:var(--serif);line-height:1.7;margin:10px 0 4px}
+.locked{color:var(--muted);font-size:.92rem;margin:20px 0 0}
 
-.btn{border:1px solid var(--ink);background:var(--surface);border-radius:6px;padding:.5rem .9rem;cursor:pointer;font-weight:500}
-.btn:hover{background:var(--bg)}
-.btn.primary{background:var(--velvet);border-color:var(--velvet);color:var(--on-accent)}
-.btn.primary:hover{filter:brightness(1.08);background:var(--velvet)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
-.msg{font-size:.92rem;color:var(--muted)}
-.msg.good{color:var(--teal)}
-.msg.bad{color:var(--velvet)}
+/* Portfolio and guide */
+.page{max-width:780px;padding:40px 0 80px}
+.page h1{font-family:var(--serif);font-weight:400;font-size:2.3rem;margin:0 0 8px}
+.entry{border-top:1px solid var(--line);padding:22px 0}
+.entry h3{font-family:var(--serif);font-weight:400;font-size:1.3rem;margin:0 0 4px}
+.entry .meta{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.entry .body{font-family:var(--serif);line-height:1.7;white-space:pre-wrap;margin:0 0 10px}
+.entry .refl{border-left:3px solid var(--gold);padding-left:12px;color:var(--muted);white-space:pre-wrap}
+.empty-state{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;margin-top:20px}
+dl.gloss{display:grid;grid-template-columns:max-content 1fr;gap:10px 22px;margin:16px 0 0}
+dl.gloss dt{font-weight:700}
+dl.gloss dd{margin:0}
+dl.gloss dd em{font-family:var(--serif);color:var(--muted)}
+.steps{padding-left:1.2em}
+.steps li{margin-bottom:10px}
+.danger{color:var(--bad);border-color:var(--bad)}
 
-.device{margin:0 0 1rem}
-.device h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-style:italic;font-size:1.5rem;margin:0 0 .3rem}
-.skeleton{font-family:"Libre Caslon Text",Georgia,serif;background:var(--surface);border:1px dashed var(--brass);border-radius:6px;padding:.75rem 1rem;margin:.75rem 0}
-.topics{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 0}
-.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.25rem .7rem;font-size:.88rem;cursor:pointer}
-.chip[aria-pressed="true"]{border-color:var(--velvet);color:var(--velvet)}
-
-.entry{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem;margin:0 0 .75rem}
-.entry h4{margin:0 0 .25rem;font-size:.95rem}
-.entry .meta{color:var(--muted);font-size:.85rem;margin-bottom:.5rem}
-.entry .text{font-family:"Libre Caslon Text",Georgia,serif;white-space:pre-wrap;margin:0 0 .4rem}
-.entry .refl{font-size:.92rem;white-space:pre-wrap}
-.empty{color:var(--muted);padding:1.5rem;border:1px dashed var(--line);border-radius:8px}
-.toast{position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(150%);background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:6px;font-weight:500;transition:transform .25s;z-index:20}
-.toast.show{transform:translateX(-50%) translateY(0)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;gap:24px;padding-top:40px}
+  .sp-grid{grid-template-columns:1fr;gap:24px}
+  .excerpt{position:static;max-height:none}
+  .lab-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .rounds{grid-template-columns:repeat(2,1fr)}
+  .nav a{padding:6px 7px}
+  .score{width:100%;margin-left:0;padding-bottom:8px}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dd{margin-bottom:8px}
+}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <h1>Speechcraft</h1>
-    <p>Analyze, evaluate and remix the rhetoric of famous speeches.</p>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#/">Speech<span>craft</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="home">Speeches</a>
+      <a href="#/portfolio" data-nav="portfolio">Portfolio</a>
+      <a href="#/guide" data-nav="guide">How to play</a>
+    </nav>
+    <div class="score" aria-live="polite"><b id="pts">0</b><span class="muted small">/ 1200 pts</span><span class="rank" id="rank">Listener</span></div>
   </div>
-  <div class="score" aria-live="polite"><b id="pts">0</b><span>points</span></div>
 </header>
-
-<div class="wrap">
-  <nav class="rail" aria-label="Speeches">
-    <h2>Speeches, oldest to newest</h2>
-    <ol id="rail"></ol>
-  </nav>
-  <main>
-    <section class="stage" id="stage" aria-live="polite"></section>
-    <div class="tabs" role="tablist" id="tabs">
-      <button role="tab" data-tab="situation">Situation</button>
-      <button role="tab" data-tab="choices">Evaluate choices</button>
-      <button role="tab" data-tab="remix">Remix</button>
-      <button role="tab" data-tab="imitate">Imitate style</button>
-      <button role="tab" data-tab="portfolio">Portfolio</button>
-    </div>
-    <section class="panel" id="panel" role="tabpanel"></section>
-  </main>
-</div>
-<div class="toast" id="toast" role="status"></div>
+<main id="app" class="wrap"></main>
 
 <script>
-/* ---------- Content ---------- */
+/* ------------------------------------------------------------------
+   SPEECH DATA
+   In every multiple-choice item, the FIRST option is the correct one.
+   Options are shuffled on screen, so order here does not matter.
+------------------------------------------------------------------ */
 const SPEECHES = [
 {
-  id:'tilbury', speaker:'Elizabeth I', title:'Speech to the Troops at Tilbury', year:1588, date:[8,9],
-  excerpt:['My loving people, we have been persuaded by some that are careful of our safety, to take heed how we commit our selves to armed multitudes, for fear of treachery…',
-           'I know I have the body of a weak and feeble woman; but I have the heart and stomach of a king, and of a king of England too.'],
-  note:'Elizabeth addressed troops gathered at Tilbury to defend against the Spanish Armada’s expected invasion. The text survives through later accounts, most famously a letter by Leonel Sharp, who was present—so historians debate how exact the wording is.',
-  key:'I know I have the body of a weak and feeble woman; but I have the heart and stomach of a king, and of a king of England too.',
-  dial:{audience:'English troops at Tilbury',purpose:'Rally courage',occasion:'Military review, 1588',persona:'Warrior-queen'},
-  situation:{
-    persona:{a:'A monarch who claims a warrior-king’s heart despite a woman’s body',why:'She names the doubt others hold about her and overturns it, fusing vulnerability with royal authority.'},
-    audience:{a:'English soldiers massed to repel a Spanish invasion',why:'Troops gathered at Tilbury, on the Thames, expected the Armada’s army to land; most had never seen their queen.'},
-    purpose:{a:'To rally loyalty and courage before an expected battle',why:'She pledges to live or die among them, turning their duty into a personal bond with her.'},
-    occasion:{a:'A review of the troops at a military camp',why:'A monarch appearing in person at the camp was unusual, which made showing up an argument in itself.'}
-  },
-  choices:[
-    {orig:'I know I have the body of a weak and feeble woman; but I have the heart and stomach of a king',alt:'I am a strong queen and I am ready for battle.',
-     q:'Why might the original work better for these soldiers?',
-     opts:[{t:'It states the doubt some soldiers may hold, then overturns it—conceding first makes the claim of courage harder to dismiss.',ok:true,fb:'Concession disarms the objection before anyone voices it.'},
-           {t:'It makes her sound modest so the soldiers will pity her.',fb:'Pity isn’t the goal; the “but” turns the concession into strength.'},
-           {t:'Shorter sentences are always less effective in speeches.',fb:'Length isn’t the reason. This line works because of its structure.'},
-           {t:'It avoids taking a position on whether she will fight.',fb:'She takes a very clear position—she claims a king’s courage.'}]},
-    {orig:'and of a king of England too',alt:'and of a brave king',
-     q:'What does adding “of England too” accomplish?',
-     opts:[{t:'It moves from personal courage to national identity, tying her to the soldiers’ patriotism against a foreign invader.',ok:true,fb:'England versus Spain: the phrase makes her courage theirs.'},
-           {t:'It reminds the troops she has the legal right to tax them.',fb:'Nothing here concerns taxes; the phrase works on patriotism.'},
-           {t:'It is filler that keeps the rhythm even.',fb:'Rhythm matters, but the phrase also adds meaning.'},
-           {t:'It suggests she rules jointly with a king.',fb:'No co-ruler is implied; she claims the king’s heart for herself.'}]}
+  id:"eastman", year:1920, speaker:"Crystal Eastman", woman:true,
+  title:"Now We Can Begin",
+  context:"Eastman was a lawyer, labor activist, and co-founder of the National Woman’s Party and the ACLU. This piece appeared in a monthly magazine she co-edited.",
+  source:"Crystal Eastman, “Now We Can Begin,” The Liberator, December 1920. Excerpts; […] marks omitted text.",
+  hero:"Freedom is a large word.",
+  excerpt:[
+    "Most women will agree that August 23, the day when the Tennessee legislature finally enacted the Federal suffrage amendment, is a day to begin with, not a day to end with. Men are saying perhaps “Thank God, this everlasting woman’s fight is over!” But women, if I know them, are saying, “Now at last we can begin.”",
+    "In fighting for the right to vote most women have tried to be either non-committal or thoroughly respectable on every other subject. Now they can say what they are really after; and what they are after, in common with all the rest of the struggling world, is freedom. Freedom is a large word.",
+    "…",
+    "Men will not give up their privilege of helplessness without a struggle. The average man has a carefully cultivated ignorance about household matters — from what to do with the crumbs to the grocer’s telephone number — a sort of cheerful inefficiency which protects him better than the reputation for having a violent temper."
   ],
-  imitate:{device:'Concession and turn',how:'Admit a weakness others see in you, then turn with “but” and claim a strength—repeating a key word to amplify it.',
-    skeleton:'I know I have the ___ of a ___; but I have the ___ of a ___, and of a ___ ___ too.'}
+  spai:{
+    persona:{o:["A seasoned suffrage organizer and socialist feminist who speaks as an insider refusing to declare victory","A neutral journalist summarizing the amendment’s legal effects","A Tennessee legislator explaining her vote"],
+      w:"Eastman helped found the National Woman’s Party. Her aside “if I know them” claims insider knowledge of women activists: her authority comes from years inside the fight."},
+    situation:{o:["The months just after the 19th Amendment was ratified in August 1920","The night before Tennessee voted on ratification","The opening of hearings on the Equal Rights Amendment in 1923"],
+      w:"She points to “August 23,” the day Tennessee’s ratification became official. Everyone around her is treating that date as an ending."},
+    audience:{o:["Readers of a radical magazine: activists, especially women, who largely share her politics","Male legislators who opposed suffrage","A general audience of schoolchildren"],
+      w:"The Liberator was a socialist monthly. She can assume sympathy, so she spends her energy redirecting allies rather than persuading opponents."},
+    intent:{o:["To reframe the vote as a starting line and push the movement toward economic and domestic freedom","To thank the men who passed the amendment","To argue that winning the vote was a mistake"],
+      w:"Her central move is redefinition: the victory everyone is celebrating becomes the beginning of a larger agenda."}
+  },
+  choice:{l:"is a day to begin with, not a day to end with",
+    q:"What does Eastman achieve by opening with this contrast?",
+    o:["She overturns the celebratory mood, making readers see the vote as a threshold rather than a finish line","She signals doubt that the amendment will survive court challenges","She softens her tone so men will not feel criticized"],
+    w:"The antithesis (begin / end) packs her whole argument into one balanced phrase, correcting the mistaken idea that the fight is over."},
+  diction:{l:"privilege of helplessness",
+    q:"What is the effect of the phrase “privilege of helplessness”?",
+    o:["The paradox exposes men’s household incompetence as a perk they choose to keep","The clinical tone makes men seem medically unable to do housework","The phrase flatters men as protectors of the home"],
+    w:"Pairing “privilege” with “helplessness” is an oxymoron. Helplessness usually earns pity; calling it a privilege reveals it as a convenient strategy. The irony is sharp but witty."},
+  syntax:{l:"But women, if I know them, are saying, “Now at last we can begin.”",
+    q:"How does the structure of this sentence work against the one before it?",
+    o:["It mirrors the men’s sentence (“…are saying”) but adds the aside “if I know them,” giving women the confident final word","It is a rhetorical question that leaves the outcome uncertain","It is a long periodic sentence that delays the main verb for suspense"],
+    w:"The two sentences are parallel (men are saying / women are saying), so readers compare the quotations directly. The interrupting aside adds intimacy and ethos."},
+  features:[
+    {k:"antithesis",label:"A “this, not that” antithesis",tip:"“a day to begin with, not a day to end with”"},
+    {k:"quotedVoice",label:"Contrasting quoted voices",tip:"Let two groups “speak” in quotation marks."},
+    {k:"shortSentence",label:"A short declarative punch",tip:"“Freedom is a large word.”"},
+    {k:"manual",label:"An ironic paradox",tip:"Like “privilege of helplessness.”"}
+  ],
+  twists:[
+    {k:"Situation",t:"Your school just approved a later start time after a year of student petitions. Write the opening of an editorial arguing that the real work starts now."},
+    {k:"Audience",t:"Address the school board, people who think the issue is closed, rather than fellow activists. Adjust how much agreement you can assume."},
+    {k:"Persona",t:"Speak as a team captain the morning after winning the state title, telling the team the win is a beginning, not an end."}
+  ],
+  model:{twist:0,t:"Most of us will agree that March 4, the day the board finally voted for the 8:45 bell, is a day to begin with, not a day to end with. Teachers are saying perhaps, “Thank goodness, the petitions are over!” But students, if I know them, are saying, “Now we can ask for what we really came for.” For a year we were careful to sound reasonable about everything else. Now we can say what we are after, and what we are after is a school built around how people actually learn. Sleep was a small word. Learning is a large one."}
 },
 {
-  id:'henry', speaker:'Patrick Henry', title:'Speech to the Second Virginia Convention', year:1775, date:[3,23],
-  excerpt:['Is life so dear, or peace so sweet, as to be purchased at the price of chains and slavery? Forbid it, Almighty God! I know not what course others may take; but as for me, give me liberty or give me death!'],
-  note:'No transcript exists. The version we know was reconstructed by biographer William Wirt in 1817, more than forty years later, from listeners’ memories. Ask: whose rhetoric are we analyzing?',
-  key:'I know not what course others may take; but as for me, give me liberty or give me death!',
-  dial:{audience:'Virginia delegates',purpose:'Push for armed defense',occasion:'Colonial convention, 1775',persona:'Defiant patriot'},
-  situation:{
-    persona:{a:'A respectful dissenter who would rather die than submit',why:'He opens the full speech by honoring opponents, then stakes his own life on the argument, which makes retreat look cowardly.'},
-    audience:{a:'Colonial delegates, many still hoping to reconcile with Britain',why:'The Second Virginia Convention met in St. John’s Church in Richmond; cautious members wanted to wait.'},
-    purpose:{a:'To persuade the colony to arm a militia for war',why:'His resolution to put Virginia into a defensive posture passed after the speech.'},
-    occasion:{a:'A debate at a political convention on the eve of war',why:'Lexington and Concord were less than a month away; the window for choosing was narrowing.'}
-  },
-  choices:[
-    {orig:'give me liberty or give me death!',alt:'I would prefer that we remain free.',
-     q:'Why choose the stark either/or?',
-     opts:[{t:'Reducing the choice to two extremes raises the stakes and makes waiting look like choosing chains—what cautious delegates needed to feel.',ok:true,fb:'The ultimatum shuts the door on the comfortable middle.'},
-           {t:'It shows he has carefully weighed several moderate options.',fb:'The either/or deliberately erases moderate options.'},
-           {t:'It is a logical proof that war is inevitable.',fb:'Strictly speaking it’s a false dilemma; its power is emotional, not proof.'},
-           {t:'It softens his message for opponents.',fb:'It sharpens, not softens, the line between the sides.'}]},
-    {orig:'Is life so dear, or peace so sweet, as to be purchased at the price of chains and slavery?',alt:'Peace is not worth being enslaved.',
-     q:'What does the rhetorical question do that the statement doesn’t?',
-     opts:[{t:'It makes listeners answer for themselves and reframes “peace” as something bought with chains—turning the cautious side’s best value against it.',ok:true,fb:'Listeners supply the answer, so they own it.'},
-           {t:'It shows Henry is genuinely unsure of the answer.',fb:'The answer is implied; the question isn’t real uncertainty.'},
-           {t:'It lets him avoid mentioning slavery directly.',fb:'He names “chains and slavery” outright—as a metaphor for colonial rule, a choice worth questioning since Henry himself enslaved people.'},
-           {t:'Questions are more formal than statements.',fb:'Formality isn’t the point; participation is.'}]}
+  id:"fdr", year:1933, speaker:"Franklin D. Roosevelt", woman:false,
+  title:"First Inaugural Address",
+  context:"Roosevelt had just defeated Herbert Hoover in a landslide. He delivered this address on the steps of the Capitol, and millions heard it on the radio.",
+  source:"Franklin D. Roosevelt, First Inaugural Address, Washington, D.C., March 4, 1933. Excerpts; […] marks omitted text.",
+  hero:"The only thing we have to fear is fear itself.",
+  excerpt:[
+    "This great Nation will endure as it has endured, will revive and will prosper. So, first of all, let me assert my firm belief that the only thing we have to fear is fear itself—nameless, unreasoning, unjustified terror which paralyzes needed efforts to convert retreat into advance.",
+    "…",
+    "The money changers have fled from their high seats in the temple of our civilization. We may now restore that temple to the ancient truths.",
+    "…",
+    "This Nation asks for action, and action now."
   ],
-  imitate:{device:'Rhetorical question and personal ultimatum',how:'Ask a question that makes the cautious choice look shameful, then set yourself apart from others and end on an either/or.',
-    skeleton:'Is ___ so ___, or ___ so ___, as to be bought at the price of ___? I know not what others may do; but as for me, give me ___ or give me ___!'}
+  spai:{
+    persona:{o:["A newly sworn-in president projecting calm, decisive command","A banker defending the financial system","An outgoing president defending his record"],
+      w:"Roosevelt speaks minutes after taking the oath. “Let me assert my firm belief” and the imperative tone build an image of steady leadership when the country needs it most."},
+    situation:{o:["March 1933, at the bottom of the Great Depression, with banks failing across the country","December 1941, the day after Pearl Harbor","October 1929, the week of the stock market crash"],
+      w:"Roughly a quarter of the workforce was unemployed, and bank runs had forced banks to close in many states. Panic itself was making the crisis worse."},
+    audience:{o:["A frightened nation listening by radio, plus Congress and the inaugural crowd","Wall Street investors only","Foreign governments negotiating war debts"],
+      w:"Radio let Roosevelt speak into living rooms. He needs ordinary listeners to stop withdrawing their savings and to trust what comes next."},
+    intent:{o:["To restore public confidence and win support for sweeping, immediate government action","To explain the technical causes of the crash","To announce that the government will not interfere with the economy"],
+      w:"The speech turns fear into trust, then trust into permission: later in the address he asks for broad executive power, as if the nation were at war."}
+  },
+  choice:{l:"the only thing we have to fear is fear itself",
+    q:"Why is it effective to name fear itself as the enemy?",
+    o:["It moves the threat from forces listeners can’t control to a feeling they can, making recovery seem possible","It admits that the economy is beyond repair","It blames ordinary citizens for causing the Depression"],
+    w:"Bank failures were driven partly by panic withdrawals. Naming fear as the enemy gives listeners a role: staying calm becomes a patriotic act."},
+  diction:{l:"The money changers have fled from their high seats in the temple of our civilization.",
+    q:"What does the image of “money changers” in “the temple” bring to the speech?",
+    o:["A biblical allusion casting reckless bankers as the profiteers Jesus drove from the temple, giving the critique moral weight","Neutral financial vocabulary meant to reassure economists","A metaphor praising bankers as guardians of civilization"],
+    w:"In the Gospels, Jesus overturns the money changers’ tables in the temple. The allusion turns an economic argument into a moral one."},
+  syntax:{l:"This Nation asks for action, and action now.",
+    q:"What is the effect of this sentence’s structure?",
+    o:["Repeating “action” and tacking on “now” creates a clipped, urgent cadence that sounds like a command","It is a question that invites debate","Long subordinate clauses slow the pace so it sounds thoughtful"],
+    w:"“Action” ends one phrase and begins the next (anadiplosis), and the appended “now” lands like a drumbeat."},
+  features:[
+    {k:"manual",label:"Name an unexpected “real enemy”",tip:"“the only thing we have to fear is fear itself”"},
+    {k:"tricolon",label:"A series of three escalating modifiers",tip:"“nameless, unreasoning, unjustified terror”"},
+    {k:"shortSentence",label:"A short, urgent closing sentence",tip:"“This Nation asks for action, and action now.”"},
+    {k:"inclusive",label:"Collective “we / our” voice",tip:"He speaks for the whole nation."}
+  ],
+  twists:[
+    {k:"Audience",t:"Your team is down 0–3 at halftime. Address a locker room full of tired, embarrassed teammates."},
+    {k:"Situation",t:"A system crash wiped the online gradebook the week before finals. Speak to the student body over the PA."},
+    {k:"Persona",t:"Speak as a ship’s captain addressing frightened passengers during a storm."}
+  ],
+  model:{twist:0,t:"This team will come back as it has come back before, will regroup and will win. So, first of all, let me tell you what I believe: the only thing beating us right now is the scoreboard in our heads—loud, lying, useless panic that freezes legs that should be running. They have not outplayed us. We have outworried ourselves. Our plays still work. Our legs still work. This half asks for effort, and effort now."}
 },
 {
-  id:'douglass', speaker:'Frederick Douglass', title:'What to the Slave Is the Fourth of July?', year:1852, date:[7,5],
-  excerpt:['Fellow-citizens, pardon me, allow me to ask, why am I called upon to speak here to-day?',
-           'What, to the American slave, is your 4th of July? I answer; a day that reveals to him, more than all other days in the year, the gross injustice and cruelty to which he is the constant victim.'],
-  note:'Douglass was invited by the Rochester Ladies’ Anti-Slavery Society to give an Independence Day address and delivered it on July 5. The full speech is long; this excerpt comes from its turning point.',
-  key:'What, to the American slave, is your 4th of July?',
-  dial:{audience:'Northern abolitionists',purpose:'Expose hypocrisy',occasion:'July 5th address, 1852',persona:'Outsider and prophet'},
-  situation:{
-    persona:{a:'A formerly enslaved man speaking as an outsider to the celebration',why:'He insists on “your” holiday, positioning himself apart from the nation’s self-congratulation.'},
-    audience:{a:'Sympathetic Northern abolitionists at an anti-slavery society event',why:'Because listeners already agreed slavery was wrong, he could push them past comfortable agreement.'},
-    purpose:{a:'To expose the hypocrisy of celebrating liberty while slavery exists',why:'He wants sympathizers to feel discomfort, not reassurance, and move from agreement to action.'},
-    occasion:{a:'An Independence Day address held the day after the Fourth',why:'Speaking on July 5 let him treat the holiday from outside; the occasion becomes his evidence.'}
-  },
-  choices:[
-    {orig:'What, to the American slave, is your 4th of July?',alt:'What, to the American slave, is our 4th of July?',
-     q:'What does the pronoun “your” do?',
-     opts:[{t:'It separates Douglass and the enslaved from the holiday, forcing a sympathetic audience to see that the nation’s celebration excludes them.',ok:true,fb:'One pronoun redraws who belongs.'},
-           {t:'It politely includes the audience in the celebration.',fb:'It does the opposite—it pushes the holiday away from the speaker.'},
-           {t:'It is a grammar error common in the 1850s.',fb:'It’s deliberate; Douglass was a master stylist.'},
-           {t:'It addresses enslaved people directly.',fb:'His listeners were free Northerners; “your” points at them.'}]},
-    {orig:'I answer; a day that reveals to him, more than all other days in the year, the gross injustice and cruelty to which he is the constant victim.',alt:'I answer: it is a bad day for him.',
-     q:'Why answer with this extended, specific definition?',
-     opts:[{t:'It turns the occasion against itself: the day meant to celebrate liberty becomes the day that best exposes its absence.',ok:true,fb:'The holiday becomes the evidence.'},
-           {t:'It shows the speech is running long.',fb:'The length is controlled; the delay builds pressure toward “injustice and cruelty.”'},
-           {t:'It avoids blaming anyone in the audience.',fb:'The indictment lands on the nation—including those celebrating.'},
-           {t:'It mainly appeals to logos through statistics.',fb:'No statistics here; it’s moral argument and pathos.'}]}
+  id:"eroosevelt", year:1948, speaker:"Eleanor Roosevelt", woman:true,
+  title:"The Struggle for Human Rights",
+  context:"The former First Lady was serving as a U.S. delegate to the United Nations and chaired the commission drafting the Universal Declaration of Human Rights.",
+  source:"Eleanor Roosevelt, “The Struggle for Human Rights,” the Sorbonne, Paris, September 28, 1948, as published by the U.S. Department of State. Excerpts; […] marks omitted text.",
+  hero:"Among free men the end cannot justify the means.",
+  excerpt:[
+    "I have come this evening to talk with you on one of the greatest issues of our time—that is the preservation of human freedom. I have chosen to discuss it here in France, at the Sorbonne, because here in this soil the roots of human freedom have long ago struck deep and here they have been richly nourished.",
+    "I have chosen to discuss this issue in Europe because this has been the scene of the greatest historic battles between freedom and tyranny.",
+    "…",
+    "Among free men the end cannot justify the means. We know the patterns of totalitarianism—the single political party, the control of schools, press, radio, the arts, the sciences, and the church to support autocratic authority; these are the age-old patterns against which men have struggled for three thousand years. These are the signs of reaction, retreat, and retrogression."
   ],
-  imitate:{device:'Pointed question and answer',how:'Ask what something means to a person left out of it, using “your” to separate yourself from the audience—then answer it yourself (hypophora).',
-    skeleton:'What, to the ___, is your ___? I answer: a ___ that reveals ___.'}
+  spai:{
+    persona:{o:["A U.S. delegate to the United Nations and chair of its Human Rights Commission, speaking as a diplomat in a personal voice","A French professor welcoming visiting students","A Soviet representative defending his government"],
+      w:"Roosevelt speaks with official authority, but her repeated “I have chosen” keeps the voice personal and deliberate."},
+    situation:{o:["Paris, 1948, as the UN General Assembly prepared to vote on the Universal Declaration of Human Rights","London during the Blitz in 1940","Washington, at her husband’s 1933 inauguration"],
+      w:"The Declaration was headed to a vote that December, and early Cold War tension with the Soviet Union was rising."},
+    audience:{o:["Students and scholars at the Sorbonne, with diplomats and the international press listening","American voters in a campaign year","A small committee of lawyers reviewing treaty language"],
+      w:"She speaks at France’s most famous university, so she honors French history, while knowing delegates and reporters will carry her words further."},
+    intent:{o:["To rally support for the Declaration by framing human rights as the line between democracy and totalitarianism","To announce that the U.S. would withdraw from the UN","To entertain the audience with travel stories"],
+      w:"She builds common ground with France, then draws a hard line: freedom on one side, the “patterns of totalitarianism” on the other."}
+  },
+  choice:{l:"I have chosen to discuss this issue in Europe because this has been the scene of the greatest historic battles between freedom and tyranny.",
+    q:"Why does Roosevelt repeat “I have chosen to discuss…” to explain where she is speaking?",
+    o:["The anaphora shows her choice of setting is deliberate and honors the audience’s history, building goodwill before her argument","It suggests she was assigned the location against her will","It fills time while she waits for a translator"],
+    w:"Each repetition adds a reason (France, then Europe), layering compliments to her listeners while establishing that the stakes are historic."},
+  diction:{l:"the roots of human freedom have long ago struck deep and here they have been richly nourished",
+    q:"What does the agricultural language in this line suggest about freedom?",
+    o:["Freedom is a living thing that grows from long cultivation, and France is its fertile soil","Freedom is a commodity that can be bought and sold","Freedom is fragile and already dead in Europe"],
+    w:"“Soil,” “roots,” and “nourished” form an extended metaphor. It flatters France as freedom’s homeland and implies freedom needs patient tending."},
+  syntax:{l:"These are the signs of reaction, retreat, and retrogression.",
+    q:"What makes this sentence memorable?",
+    o:["An alliterative series of three “re-” nouns that sounds like a steady march backward","A rhetorical question that invites disagreement","A fragment that avoids naming a subject"],
+    w:"Three nouns, all beginning with “re-,” all meaning moving backward. The sound reinforces the sense."},
+  features:[
+    {k:"anaphora",label:"Anaphora explaining a deliberate choice",tip:"“I have chosen to … because …”"},
+    {k:"manual",label:"An extended metaphor",tip:"Soil, roots, nourishment."},
+    {k:"alliteration",label:"An alliterative triplet",tip:"“reaction, retreat, and retrogression”"},
+    {k:"firstPerson",label:"A personal “I” with authority",tip:"Speak as yourself, not as an institution."}
+  ],
+  twists:[
+    {k:"Audience",t:"Speak to ninth graders at their first student-government meeting about why student voice matters."},
+    {k:"Situation",t:"You chose to give a talk about book challenges in your town’s public library. Explain why you chose that room and that night."},
+    {k:"Persona",t:"Speak as a young climate scientist at an international conference held in a coastal city."}
+  ],
+  model:{twist:1,t:"I have come this evening to talk with you about one of the great questions in our town—who gets to decide what we read. I have chosen to speak here, in the Elm Street library, because here the roots of curiosity have struck deep and here they have been quietly nourished for ninety years. I have chosen to speak tonight because the board votes next week. I have chosen to speak to you because you are the ones who check out the books. A town that hides its shelves shows the signs of fear, fencing, and forgetting."}
 },
 {
-  id:'lincoln', speaker:'Abraham Lincoln', title:'The Gettysburg Address', year:1863, date:[11,19],
-  excerpt:['Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.',
-           'But, in a larger sense, we can not dedicate—we can not consecrate—we can not hallow—this ground. The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract.'],
-  note:'Lincoln spoke for about two minutes at the dedication of the Soldiers’ National Cemetery, after Edward Everett’s two-hour oration. Five handwritten copies exist; this text follows the Bliss copy.',
-  key:'But, in a larger sense, we can not dedicate—we can not consecrate—we can not hallow—this ground.',
-  dial:{audience:'Mourners and the nation',purpose:'Honor and redefine',occasion:'Cemetery dedication, 1863',persona:'Humble leader'},
-  situation:{
-    persona:{a:'A humble commander-in-chief who defers to the fallen',why:'He claims the living cannot add to what the dead have done—then hands the living their unfinished work.'},
-    audience:{a:'Mourners, soldiers and dignitaries—and newspaper readers nationwide',why:'Thousands stood at the cemetery, but the short text was built to travel in print across the Union.'},
-    purpose:{a:'To honor the dead while recasting the war as a test of equality',why:'He counts back to 1776 and the Declaration’s promise of equality, not to the Constitution.'},
-    occasion:{a:'The dedication of a soldiers’ cemetery after a major battle',why:'Edward Everett gave the main oration; Lincoln’s brief remarks were expected to be ceremonial.'}
-  },
-  choices:[
-    {orig:'Four score and seven years ago',alt:'Eighty-seven years ago',
-     q:'Why the archaic phrasing?',
-     opts:[{t:'It echoes biblical cadence (“threescore years and ten”), giving the moment scriptural solemnity—and counts back to 1776, the Declaration.',ok:true,fb:'Sound and history work together here.'},
-           {t:'It makes the math harder so listeners pay attention.',fb:'Attention may rise, but the real effect is solemn, biblical tone.'},
-           {t:'It was the normal way to say a number in 1863.',fb:'It was already old-fashioned—which is why it stood out.'},
-           {t:'It shows Lincoln was unsure of the exact year.',fb:'The count is exact: 1863 minus 87 is 1776.'}]},
-    {orig:'we can not dedicate—we can not consecrate—we can not hallow—this ground',alt:'we cannot really make this ground special',
-     q:'Why does the original work better at a cemetery dedication?',
-     opts:[{t:'The verbs escalate from civic to sacred, and the repetition humbles the living before the dead—handing the ceremony’s purpose back to the soldiers.',ok:true,fb:'Anaphora plus escalation: each step climbs higher.'},
-           {t:'Repeating “we can not” fills time.',fb:'The address was famously brief; nothing here is filler.'},
-           {t:'It suggests the ceremony should be canceled.',fb:'He redefines who truly consecrated the ground; he doesn’t reject the ceremony.'},
-           {t:'The dashes show he lost his place.',fb:'The dashes are deliberate pauses that build the series.'}]}
+  id:"smith", year:1950, speaker:"Margaret Chase Smith", woman:true,
+  title:"Declaration of Conscience",
+  context:"Smith, a Republican from Maine, was the only woman in the U.S. Senate. She delivered this speech on the Senate floor in her first term.",
+  source:"Margaret Chase Smith, “Declaration of Conscience,” U.S. Senate, June 1, 1950. Excerpts; […] marks omitted text.",
+  hero:"I speak as a Republican. I speak as a woman. I speak as a United States Senator. I speak as an American.",
+  excerpt:[
+    "I would like to speak briefly and simply about a serious national condition.",
+    "…",
+    "I speak as a Republican. I speak as a woman. I speak as a United States Senator. I speak as an American.",
+    "…",
+    "Those of us who shout the loudest about Americanism in making character assassinations are all too frequently those who, by our own words and acts, ignore some of the basic principles of Americanism—The right to criticize; The right to hold unpopular beliefs; The right to protest; The right of independent thought.",
+    "…",
+    "I don’t want to see the Republican Party ride to political victory on the Four Horsemen of Calumny—Fear, Ignorance, Bigotry, and Smear."
   ],
-  imitate:{device:'Anaphora with escalating verbs',how:'Repeat the same opening in three clauses, making each verb stronger or more sacred than the last, and land on one shared object.',
-    skeleton:'We cannot ___—we cannot ___—we cannot ___—this ___.'}
+  spai:{
+    persona:{o:["The Senate’s only woman, a first-term Republican willing to criticize her own party","A Democratic leader attacking the opposing party","A journalist covering Senate hearings"],
+      w:"Smith stacks her identities (Republican, woman, senator, American) so no one can dismiss her as a partisan opponent."},
+    situation:{o:["1950, months into Senator Joseph McCarthy’s unproven accusations of communists in government","The 1964 debate over the Civil Rights Act","The Watergate hearings of 1973"],
+      w:"McCarthy’s charges were ruining reputations without evidence, and most senators were afraid to oppose him."},
+    audience:{o:["Fellow senators, especially Republicans, including McCarthy himself","Voters at a campaign rally in Maine","Soviet diplomats"],
+      w:"She speaks on the Senate floor to colleagues who could stop the smear campaign but have stayed silent."},
+    intent:{o:["To condemn smear tactics and call her party back to its principles, without naming McCarthy","To demand that McCarthy be expelled from the Senate","To defend McCarthy’s investigations"],
+      w:"She never names him. That restraint keeps the speech about principles, makes it harder to dismiss as a personal feud, and invites colleagues to join her."}
+  },
+  choice:{l:"Those of us who shout the loudest about Americanism",
+    q:"Why does Smith say “those of us” and “our own words” instead of “those senators”?",
+    o:["Including herself softens the accusation and invites colleagues to examine themselves instead of getting defensive","She is confessing that she personally made false accusations","She is unsure who made the accusations"],
+    w:"Sharing the blame is strategic. Colleagues can agree with her without admitting they were singled out."},
+  diction:{l:"Four Horsemen of Calumny",
+    q:"What does the phrase “Four Horsemen of Calumny” do?",
+    o:["It alludes to the Four Horsemen of the Apocalypse, giving the smear campaign a destructive, end-times weight","It refers to four specific senators by nickname","It uses playful exaggeration to lighten the mood"],
+    w:"In Revelation, the Four Horsemen bring conquest, war, famine, and death. Swapping in Fear, Ignorance, Bigotry, and Smear makes political tactics feel catastrophic."},
+  syntax:{l:"I speak as a Republican. I speak as a woman. I speak as a United States Senator. I speak as an American.",
+    q:"What is the effect of this sequence of short sentences?",
+    o:["Anaphora builds layered ethos, with each identity widening until “American” includes everyone listening","The fragments show she is nervous and unprepared","The repetition is meant to be sarcastic"],
+    w:"Each sentence has the same form, so the changing word carries the meaning. The last identity is the broadest and the hardest to argue against."},
+  features:[
+    {k:"anaphora",label:"Anaphora of identity (“I speak as…”)",tip:"Stack three or four roles."},
+    {k:"shortSentence",label:"Short, plain sentences",tip:"“briefly and simply”"},
+    {k:"inclusive",label:"Shared blame with “us / our”",tip:"Criticize a group you belong to."},
+    {k:"manual",label:"An allusion that raises the stakes",tip:"“Four Horsemen of Calumny”"}
+  ],
+  twists:[
+    {k:"Persona",t:"Speak as a team captain calling out teammates who have been hazing freshmen."},
+    {k:"Audience",t:"Address a group chat of your own friends who have been spreading a rumor."},
+    {k:"Situation",t:"Speak at a student-council meeting where your own allies are pushing an unfair policy."}
+  ],
+  model:{twist:0,t:"I would like to speak briefly and simply about a serious team condition. I speak as a senior. I speak as a captain. I speak as someone who was a scared freshman three years ago. I speak as your teammate. Those of us who talk the loudest about loyalty are all too often the ones who, by our own words and pranks, ignore what loyalty means—the right to belong; the right to mess up; the right to feel safe in this locker room. I don’t want to see this team win a title on the backs of Fear, Silence, Cruelty, and Shame."}
 },
 {
-  id:'joseph', speaker:'Chief Joseph (Nez Perce)', title:'Surrender Speech', year:1877, date:[10,5],
-  excerpt:['I am tired of fighting. Our chiefs are killed…',
-           'Hear me, my chiefs! I am tired; my heart is sick and sad. From where the sun now stands I will fight no more forever.'],
-  note:'Chief Joseph spoke in Nez Perce; the English text was recorded by Lt. Charles Erskine Scott Wood and published later. Scholars debate how much of the wording is Joseph’s and how much the translator’s—itself a lesson in audience and mediation.',
-  key:'Hear me, my chiefs! I am tired; my heart is sick and sad. From where the sun now stands I will fight no more forever.',
-  dial:{audience:'His chiefs and Army officers',purpose:'Announce surrender',occasion:'Surrender, 1877',persona:'Grieving leader'},
-  situation:{
-    persona:{a:'A grieving leader, exhausted by loss, surrendering with dignity',why:'Short declarative sentences sound worn out rather than humiliated; he states facts, not pleas.'},
-    audience:{a:'His own chiefs and people—and the Army officers who recorded it',why:'He addresses his chiefs, but officers translated and published the words, so the audience was double.'},
-    purpose:{a:'To announce surrender and explain why fighting must end',why:'He names the dead, the cold and the hungry children, so surrender reads as protection, not weakness.'},
-    occasion:{a:'A surrender after a long flight, near the Canadian border',why:'It ended a months-long retreat of over a thousand miles, just short of the border.'}
-  },
-  choices:[
-    {orig:'From where the sun now stands I will fight no more forever.',alt:'I surrender as of this afternoon.',
-     q:'What does the original wording achieve?',
-     opts:[{t:'Marking time by the sun and ending on “forever” gives the surrender dignified finality—defeat stated plainly, not begged.',ok:true,fb:'Natural imagery plus a final stress on “forever.”'},
-           {t:'It hides the fact that he is surrendering.',fb:'The surrender is unmistakable; the wording shapes how it feels.'},
-           {t:'It gives the officers an exact time for legal records.',fb:'The sun marks the moment poetically, not as a timestamp.'},
-           {t:'It threatens future resistance.',fb:'“No more forever” closes that door.'}]},
-    {orig:'Hear me, my chiefs! I am tired; my heart is sick and sad.',alt:'Attention, chiefs. I have experienced significant emotional exhaustion.',
-     q:'Why are the plain, short clauses effective?',
-     opts:[{t:'Their simplicity sounds like exhaustion itself; the plain style builds a persona of honesty that ornament couldn’t.',ok:true,fb:'Style enacts the feeling.'},
-           {t:'They show he lacked vocabulary.',fb:'Careful: this is translated speech. The style is a choice—his, the translator’s, or both.'},
-           {t:'They make the speech lighter in tone.',fb:'The tone is grief, not relief.'},
-           {t:'They target Eastern newspaper readers first.',fb:'He addresses his chiefs; Eastern readers were a later, secondary audience.'}]}
+  id:"jfk", year:1961, speaker:"John F. Kennedy", woman:false,
+  title:"Inaugural Address",
+  context:"At 43, Kennedy was the youngest person ever elected president. His inauguration took place on a snowy day in Washington and was broadcast on television.",
+  source:"John F. Kennedy, Inaugural Address, Washington, D.C., January 20, 1961. Excerpts; […] marks omitted text.",
+  hero:"Ask not what your country can do for you—ask what you can do for your country.",
+  excerpt:[
+    "Let the word go forth from this time and place, to friend and foe alike, that the torch has been passed to a new generation of Americans—born in this century, tempered by war, disciplined by a hard and bitter peace, proud of our ancient heritage.",
+    "Let every nation know, whether it wishes us well or ill, that we shall pay any price, bear any burden, meet any hardship, support any friend, oppose any foe, in order to assure the survival and the success of liberty.",
+    "…",
+    "And so, my fellow Americans: ask not what your country can do for you—ask what you can do for your country."
   ],
-  imitate:{device:'Plain style and natural imagery',how:'Open by calling for attention, then use short, honest sentences and an image from nature to mark a final decision.',
-    skeleton:'Hear me, ___! I am ___; my ___ is ___. From where the ___ now ___, I will ___ no more forever.'}
+  spai:{
+    persona:{o:["The youngest elected president, a WWII veteran presenting himself as the voice of a new generation","A retired general warning about the military","A senator campaigning for re-election"],
+      w:"Kennedy turns his youth from a liability into a credential: his generation was “tempered by war.”"},
+    situation:{o:["January 1961, his inauguration at the height of Cold War nuclear tension","1945, the end of World War II","1968, amid antiwar protests"],
+      w:"The United States and the Soviet Union were in an arms race. The speech had to reassure allies and warn rivals at the same time."},
+    audience:{o:["Americans watching on television, plus allies and adversaries abroad","Only members of his political party","Young children in classrooms"],
+      w:"“To friend and foe alike” announces a double audience: citizens he asks for service and nations he wants to impress."},
+    intent:{o:["To project American resolve to the world and call citizens to sacrifice and service","To announce a military withdrawal from Europe","To list detailed policy proposals for Congress"],
+      w:"Inaugural addresses set a tone more than a policy agenda. Kennedy’s goal is a mood: bold, unified, willing."}
+  },
+  choice:{l:"the torch has been passed to a new generation of Americans",
+    q:"Why open with the image of a torch being passed?",
+    o:["The metaphor frames his youth as a rightful inheritance and continuity, not inexperience","It suggests the country is literally on fire","It mocks the previous administration as old and tired"],
+    w:"A torch relay implies continuity and honor. Kennedy is not overthrowing the old guard; he is receiving their flame."},
+  diction:{l:"pay any price, bear any burden, meet any hardship, support any friend, oppose any foe",
+    q:"What is the effect of the diction in this series?",
+    o:["Blunt, mostly one-syllable words sound like solemn vows, and repeating “any” makes the commitment limitless","Technical military jargon shows his expertise","Soft, hesitant words signal uncertainty about foreign policy"],
+    w:"“Pay,” “bear,” “meet,” “price,” “foe”: short Anglo-Saxon words read like an oath. Repeating “any” removes every limit."},
+  syntax:{l:"ask not what your country can do for you—ask what you can do for your country",
+    q:"Which device structures this line?",
+    o:["Chiasmus: “country” and “you” trade places, flipping the expected relationship","Litotes: deliberate understatement","Asyndeton: conjunctions left out of a list"],
+    w:"A-B / B-A: country…you / you…country. The reversal acts out the argument by flipping what you expect to be owed."},
+  features:[
+    {k:"manual",label:"Chiasmus (A-B / B-A)",tip:"“ask not what X can do for you—ask what you can do for X”"},
+    {k:"repetition",label:"A repeated word driving a list",tip:"“any price, any burden…”"},
+    {k:"directAddress",label:"Direct address to the audience",tip:"“my fellow Americans”"},
+    {k:"manual",label:"A metaphor of inheritance",tip:"The torch."}
+  ],
+  twists:[
+    {k:"Persona",t:"Speak as the newly elected senior class president at the first assembly of the year."},
+    {k:"Audience",t:"Address incoming freshmen at orientation."},
+    {k:"Situation",t:"Launch a Saturday-morning cleanup of a neglected neighborhood park."}
+  ],
+  model:{twist:0,t:"Let the word go out from this gym, to friend and rival alike, that the hallway has been handed to a new class—raised on group chats, tested by a pandemic, disciplined by finals, proud of the banners above us. We will show up for any game, help any freshman, clean any mess, welcome any new kid, and outlast any slump. And so, my fellow seniors: ask not what this school can give you—ask what you can give this school."}
 },
 {
-  id:'fdr', speaker:'Franklin D. Roosevelt', title:'First Inaugural Address', year:1933, date:[3,4],
-  excerpt:['This is preeminently the time to speak the truth, frankly and boldly…',
-           'So, first of all, let me assert my firm belief that the only thing we have to fear is fear itself—nameless, unreasoning, unjustified terror which paralyzes needed efforts to convert retreat into advance.'],
-  note:'Roosevelt took office as banks failed across the country. The address was broadcast by radio into millions of homes.',
-  key:'the only thing we have to fear is fear itself—nameless, unreasoning, unjustified terror which paralyzes needed efforts to convert retreat into advance.',
-  dial:{audience:'A frightened nation',purpose:'Restore confidence',occasion:'Inauguration, 1933',persona:'Calm truth-teller'},
-  situation:{
-    persona:{a:'A calm, frank leader who admits hardship but refuses panic',why:'He promises to speak the truth frankly, which earns trust before he asks for confidence.'},
-    audience:{a:'A frightened public listening by radio during a banking collapse',why:'Banks were closing in many states that week; radio carried his voice into living rooms.'},
-    purpose:{a:'To restore confidence and prepare the public for bold federal action',why:'Later he asks for broad executive power to fight the emergency if Congress does not act.'},
-    occasion:{a:'A first presidential inauguration during an economic crisis',why:'Inaugurals are expected to unify; he uses that expectation to frame the crisis as a shared fight.'}
-  },
-  choices:[
-    {orig:'the only thing we have to fear is fear itself',alt:'Things are bad right now, but we will be fine.',
-     q:'Why does the original work better during a bank panic?',
-     opts:[{t:'It redefines the enemy as panic—something listeners can control—so staying calm becomes a patriotic act.',ok:true,fb:'Bank runs are fear in action; he targets the cause.'},
-           {t:'It denies there is any real economic problem.',fb:'He admits hardship elsewhere; he targets fear, not facts.'},
-           {t:'It is a threat aimed at bankers.',fb:'Bankers are criticized later; this line speaks to everyone.'},
-           {t:'It works mainly through statistics.',fb:'No numbers here—it’s a paradox built on repetition.'}]},
-    {orig:'nameless, unreasoning, unjustified terror',alt:'a lot of fear',
-     q:'What do the three adjectives do?',
-     opts:[{t:'They name the fear precisely and shrink it—each word strips it of legitimacy, so it seems irrational and beatable.',ok:true,fb:'Diagnosis as reassurance.'},
-           {t:'They make the fear sound larger and scarier.',fb:'They sound intense, but each one undercuts the fear’s legitimacy.'},
-           {t:'They are synonyms repeated only for rhythm.',fb:'Each word adds a different charge.'},
-           {t:'They blame listeners for being afraid.',fb:'He critiques the fear, not the people who feel it.'}]}
+  id:"lbj", year:1965, speaker:"Lyndon B. Johnson", woman:false,
+  title:"The American Promise",
+  context:"Johnson, a Texan and former Senate majority leader, addressed a joint session of Congress in a nationally televised evening speech.",
+  source:"Lyndon B. Johnson, “The American Promise,” address to a joint session of Congress, March 15, 1965. Excerpts; […] marks omitted text. The speech uses the language of its time.",
+  hero:"I speak tonight for the dignity of man and the destiny of democracy.",
+  excerpt:[
+    "I speak tonight for the dignity of man and the destiny of democracy.",
+    "At times history and fate meet at a single time in a single place to shape a turning point in man’s unending search for freedom. So it was at Lexington and Concord. So it was a century ago at Appomattox. So it was last week in Selma, Alabama.",
+    "…",
+    "Their cause must be our cause too. Because it is not just Negroes, but really it is all of us, who must overcome the crippling legacy of bigotry and injustice. And we shall overcome."
   ],
-  imitate:{device:'Redefinition through repetition',how:'Repeat a key word to redefine the real problem, then pin it down with a dash and three descriptors.',
-    skeleton:'The only ___ we have to ___ is ___ itself—___, ___, ___ ___.'}
+  spai:{
+    persona:{o:["A Southern-born president and veteran legislator using his authority to back the civil rights movement","A civil rights march organizer","A Supreme Court justice explaining a ruling"],
+      w:"Johnson once voted against civil rights bills as a senator. That history makes his embrace of the movement more striking and more persuasive to skeptics."},
+    situation:{o:["March 1965, a week after state troopers attacked peaceful marchers on the Edmund Pettus Bridge in Selma","1954, the day of the Brown v. Board of Education decision","1963, at the March on Washington"],
+      w:"Televised images of “Bloody Sunday” shocked the nation; Johnson addressed Congress days later."},
+    audience:{o:["A joint session of Congress and a national television audience","Only the marchers in Selma","Southern governors in a private meeting"],
+      w:"He needs Congress to pass a bill, and he needs the public watching at home to pressure Congress."},
+    intent:{o:["To urge Congress to pass a strong voting rights law immediately","To call for the marches to stop","To announce that he would not seek re-election"],
+      w:"The speech introduced the bill that became the Voting Rights Act of 1965."}
+  },
+  choice:{l:"And we shall overcome.",
+    q:"What is the effect of Johnson ending this passage with “And we shall overcome”?",
+    o:["A white Southern president adopting the movement’s anthem signals that the federal government now stands with the marchers","It quotes a Confederate battle cry to reassure Southern voters","It shows he is unsure whether the bill will pass"],
+    w:"“We Shall Overcome” was the movement’s song. Coming from Johnson, with “we” now meaning the whole nation, the line reportedly moved Dr. King to tears."},
+  diction:{l:"the dignity of man and the destiny of democracy",
+    q:"What does the word choice in this opening line accomplish?",
+    o:["Paired, alliterative abstractions lift a legislative issue to the level of moral principle","Legal jargon narrows the speech to technical details","Casual slang makes him sound approachable"],
+    w:"“Dignity…destiny,” “man…democracy”: the balanced alliteration sounds ceremonial and frames voting rights as a question of national identity."},
+  syntax:{l:"So it was at Lexington and Concord. So it was a century ago at Appomattox. So it was last week in Selma, Alabama.",
+    q:"How does the structure of this passage make its argument?",
+    o:["Anaphora places Selma in a sequence with the Revolution and the end of the Civil War, raising it to a national turning point","Each sentence contradicts the one before it","A single long sentence slows the pace for reflection"],
+    w:"The repeated frame “So it was…” makes a historical claim through structure alone. Ending on “last week” pulls history into the present."},
+  features:[
+    {k:"anaphora",label:"Anaphora building a historical sequence",tip:"“So it was at…”"},
+    {k:"alliteration",label:"Alliterative paired abstractions",tip:"“dignity of man… destiny of democracy”"},
+    {k:"inclusive",label:"Redefine “we” to include everyone",tip:"“Their cause must be our cause too.”"},
+    {k:"antithesis",label:"“Not just X, but Y”",tip:"Widen who the issue belongs to."}
+  ],
+  twists:[
+    {k:"Audience",t:"Address your school’s administration about making the building fully accessible to students who use wheelchairs."},
+    {k:"Persona",t:"Speak as a principal who once opposed a student walkout and now supports its cause."},
+    {k:"Situation",t:"Speak to your team after an opposing crowd taunted a teammate with slurs."}
+  ],
+  model:{twist:1,t:"I speak tonight for the dignity of students and the future of this school. At times a community meets its own conscience in a single room. So it was when this district integrated its schools. So it was when we opened our doors to refugee families. So it was last Thursday in the cafeteria. I was against this walkout. I was wrong. Their cause must be our cause too. It is not just the students who walked out, but all of us, who must overcome the habit of looking away."}
 },
 {
-  id:'jfk', speaker:'John F. Kennedy', title:'Inaugural Address', year:1961, date:[1,20],
-  excerpt:['Let every nation know, whether it wishes us well or ill, that we shall pay any price, bear any burden, meet any hardship, support any friend, oppose any foe, to assure the survival and the success of liberty…',
-           'And so, my fellow Americans: ask not what your country can do for you—ask what you can do for your country.'],
-  note:'Kennedy delivered the address outside the Capitol after heavy snow the night before. It was broadcast on television to a national audience.',
-  key:'ask not what your country can do for you—ask what you can do for your country.',
-  dial:{audience:'Americans and the world',purpose:'Call to service',occasion:'Inauguration, 1961',persona:'New-generation leader'},
-  situation:{
-    persona:{a:'A youthful leader speaking for a new generation',why:'He presents youth and energy as credentials, claiming the future as his ethos.'},
-    audience:{a:'Americans, allies and Cold War adversaries listening at once',why:'“Let every nation know” signals he is speaking past the crowd to Moscow and the world.'},
-    purpose:{a:'To call citizens to public service and signal Cold War resolve',why:'The famous reversal turns citizenship from what you receive into what you give.'},
-    occasion:{a:'A televised presidential inauguration on a snowy winter day',why:'The inaugural let a 43-year-old president set the tone for a whole administration.'}
-  },
-  choices:[
-    {orig:'ask not what your country can do for you—ask what you can do for your country',alt:'Please consider volunteering to help the country.',
-     q:'Why does the reversal (antimetabole) work?',
-     opts:[{t:'Flipping the words flips the expectation—from what citizens receive to what they owe—and the symmetry makes it easy to remember.',ok:true,fb:'Structure carries the argument.'},
-           {t:'It is mainly a joke to lighten the mood.',fb:'It’s witty, but it’s a serious call to service.'},
-           {t:'It shows Kennedy changing his mind mid-sentence.',fb:'The reversal is planned; the dash marks the pivot.'},
-           {t:'It addresses foreign leaders.',fb:'He says “my fellow Americans” right before it.'}]},
-    {orig:'pay any price, bear any burden, meet any hardship, support any friend, oppose any foe',alt:'do whatever is needed',
-     q:'What does the five-part list without “and” do?',
-     opts:[{t:'Dropping the conjunction (asyndeton) and repeating “any” make the list feel unlimited, signaling resolve to allies and the Soviet Union alike.',ok:true,fb:'The list never “ends,” so the commitment doesn’t either.'},
-           {t:'It shows he is unsure which policy to choose.',fb:'The list is about resolve, not indecision.'},
-           {t:'It appeals to logos with specific policies.',fb:'None are concrete policies; it’s an appeal to commitment.'},
-           {t:'It slows the pace to calm the audience.',fb:'Dropping “and” speeds the pace up.'}]}
+  id:"chisholm", year:1969, speaker:"Shirley Chisholm", woman:true,
+  title:"Equal Rights for Women",
+  context:"Chisholm, of Brooklyn, was the first Black woman elected to Congress. She gave this speech in her first term.",
+  source:"Shirley Chisholm, “Equal Rights for Women,” U.S. House of Representatives, May 21, 1969. Excerpts; […] marks omitted text.",
+  hero:"Prejudice against women is still acceptable.",
+  excerpt:[
+    "Mr. Speaker, when a young woman graduates from college and starts looking for a job, she is likely to have a frustrating and even demeaning experience ahead of her. If she walks into an office for an interview, the first question she will be asked is, “Do you type?”",
+    "There is a calculated system of prejudice that lies unspoken behind that question. Why is it acceptable for women to be secretaries, librarians, and teachers, but totally unacceptable for them to be managers, administrators, doctors, lawyers, and Members of Congress?",
+    "…",
+    "As a black person, I am no stranger to race prejudice. But the truth is that in the political world I have been far oftener discriminated against because I am a woman than because I am black.",
+    "Prejudice against blacks is becoming unacceptable although it will take years to eliminate it. But it is doomed because, slowly, white America is beginning to admit that it exists. Prejudice against women is still acceptable."
   ],
-  imitate:{device:'Antimetabole (reversal)',how:'Say a phrase, then reverse its key words to flip the expectation.',
-    skeleton:'Ask not what your ___ can do for you—ask what you can do for your ___.'}
+  spai:{
+    persona:{o:["A freshman congresswoman who speaks from lived experience of both racism and sexism","A business owner defending hiring practices","A union leader negotiating wages"],
+      w:"Her dual identity is the core of her ethos: she can compare the two prejudices because she has faced both."},
+    situation:{o:["1969, speaking in support of the Equal Rights Amendment on the House floor","1920, after ratification of the 19th Amendment","1972, accepting a presidential nomination"],
+      w:"The ERA had been proposed in Congress for decades without passing. She spoke in a House with only ten women members."},
+    audience:{o:["An overwhelmingly male House of Representatives and the public record","A women’s college graduating class","The Supreme Court"],
+      w:"She must persuade men who may not see sexism, which shapes her choice to open with an everyday scene."},
+    intent:{o:["To win support for the Equal Rights Amendment by showing that sex discrimination is still treated as acceptable","To argue that racism has been fully solved","To discourage women from running for office"],
+      w:"Her comparison is strategic: racism is starting to be acknowledged as wrong; sexism hasn’t reached even that stage."}
+  },
+  choice:{l:"the first question she will be asked is, “Do you type?”",
+    q:"Why does Chisholm open with a job-interview scenario instead of statistics?",
+    o:["A concrete, familiar scene lets male listeners recognize discrimination in a moment they have likely witnessed","She wants to show that typing is a valuable skill for members of Congress","She is avoiding the topic of the amendment"],
+    w:"“Do you type?” sounds harmless, which is exactly her point. She immediately names the “calculated system of prejudice” hidden behind it."},
+  diction:{l:"I am no stranger to race prejudice",
+    q:"What is the effect of the phrase “no stranger to”?",
+    o:["Understatement conveys long, painful experience with restraint, which strengthens her credibility","Exaggeration makes her sound dramatic","Slang signals she is joking"],
+    w:"Saying she is “no stranger” instead of describing what she suffered keeps her tone controlled. This litotes makes the claim that follows hit harder."},
+  syntax:{l:"far oftener discriminated against because I am a woman than because I am black",
+    q:"How does the structure of this clause deliver its surprising claim?",
+    o:["Parallel “because I am…” clauses set the two identities side by side, so the comparison is precise and unavoidable","A run-on blurs the two ideas together","A question leaves the answer to the audience"],
+    w:"Balanced clauses invite direct comparison. The surprise (sexism more than racism) lands harder because the grammar is so even."},
+  features:[
+    {k:"manual",label:"Open with a concrete, everyday scene",tip:"The job interview."},
+    {k:"question",label:"A pointed rhetorical question",tip:"“Why is it acceptable…?”"},
+    {k:"manual",label:"Understatement for credibility",tip:"“no stranger to”"},
+    {k:"shortSentence",label:"A blunt short sentence",tip:"“Prejudice against women is still acceptable.”"}
+  ],
+  twists:[
+    {k:"Audience",t:"Address hiring managers at a tech company about who gets interviewed for engineering jobs."},
+    {k:"Situation",t:"Write a school-newspaper editorial about unequal funding for girls’ and boys’ teams."},
+    {k:"Persona",t:"Speak as a first-generation college applicant addressing a scholarship committee."}
+  ],
+  model:{twist:1,t:"When a girl makes the varsity soccer team at this school, she is likely to have a confusing and even insulting experience ahead of her. If she walks into the equipment room, the first thing she will be handed is last year’s boys’ jerseys. There is a quiet system of priorities behind that hand-me-down. Why is it acceptable for the girls to fundraise for their own bus, but unthinkable to ask the boys to do the same? As a player, I am no stranger to losing. But I have lost more to the budget than to any opponent. Unequal funding is still acceptable here."}
+},
+{
+  id:"jordan", year:1974, speaker:"Barbara Jordan", woman:true,
+  title:"Statement on the Articles of Impeachment",
+  context:"Jordan, a lawyer from Houston, was the first Black woman elected to Congress from the South. She was a first-term member of the House Judiciary Committee.",
+  source:"Barbara Jordan, statement on the articles of impeachment, House Judiciary Committee, July 25, 1974. Excerpts; […] marks omitted text.",
+  hero:"My faith in the Constitution is whole; it is complete; it is total.",
+  excerpt:[
+    "Earlier today, we heard the beginning of the Preamble to the Constitution of the United States: “We, the people.” It’s a very eloquent beginning. But when that document was completed on the seventeenth of September in 1787, I was not included in that “We, the people.” I felt somehow for many years that George Washington and Alexander Hamilton just left me out by mistake. But through the process of amendment, interpretation, and court decision, I have finally been included in “We, the people.”",
+    "Today I am an inquisitor. An hyperbole would not be fictional and would not overstate the solemnness that I feel right now. My faith in the Constitution is whole; it is complete; it is total. And I am not going to sit here and be an idle spectator to the diminution, the subversion, the destruction, of the Constitution."
+  ],
+  spai:{
+    persona:{o:["A first-term congresswoman and lawyer who names herself an “inquisitor” and grounds her authority in her hard-won inclusion in the Constitution","President Nixon’s defense attorney","A historian lecturing on the founders"],
+      w:"She defines her own role (“Today I am an inquisitor”) and earns the right to defend the Constitution by showing what it cost her to be included in it."},
+    situation:{o:["1974, the House Judiciary Committee’s televised debate on articles of impeachment against President Nixon","1987, the Constitution’s bicentennial celebration","1965, passage of the Voting Rights Act"],
+      w:"The Watergate scandal had reached Congress, and millions were watching to see whether impeachment would be principled or partisan."},
+    audience:{o:["Fellow committee members and a national television audience","Only voters in her Texas district","The Supreme Court justices"],
+      w:"The hearings were broadcast nationally. She speaks to colleagues about to vote and to citizens judging the process."},
+    intent:{o:["To ground the impeachment vote in constitutional principle rather than partisanship","To defend the President’s actions","To propose rewriting the Preamble"],
+      w:"By opening with “We, the people,” she makes the vote about the Constitution itself, not about party."}
+  },
+  choice:{l:"I felt somehow for many years that George Washington and Alexander Hamilton just left me out by mistake.",
+    q:"What does Jordan’s gentle irony accomplish here?",
+    o:["It acknowledges historical exclusion without bitterness, which makes her loyalty to the Constitution more powerful","It mocks the founders as careless","It suggests the Constitution is meaningless"],
+    w:"Everyone knows the exclusion was no mistake. Her mild tone exposes that truth while showing she still embraces the document, which makes her defense of it credible."},
+  diction:{l:"the diminution, the subversion, the destruction, of the Constitution",
+    q:"What is the effect of this sequence of nouns?",
+    o:["Formal, escalating nouns move from shrinking to undermining to destroying, building a climax of threat","The words are synonyms that weaken the argument through redundancy","Informal words make the issue sound minor"],
+    w:"Each noun is more severe than the last. The formal, multisyllabic diction matches the solemnity she has just described."},
+  syntax:{l:"My faith in the Constitution is whole; it is complete; it is total.",
+    q:"What does the structure of this sentence emphasize?",
+    o:["Three semicolon-linked clauses repeating “it is” intensify her commitment step by step","A single short clause shows hesitation","A question invites the audience to doubt her"],
+    w:"Three clauses, the same frame, growing in force. The semicolons hold them in one sentence: one unified conviction."},
+  features:[
+    {k:"quotedVoice",label:"Quote a founding text or rule",tip:"“We, the people.”"},
+    {k:"firstPerson",label:"A personal stake in “I”",tip:"Show how the rule once left you out."},
+    {k:"manual",label:"Gentle irony",tip:"“left me out by mistake”"},
+    {k:"tricolon",label:"An escalating series of three",tip:"“whole; complete; total”"}
+  ],
+  twists:[
+    {k:"Persona",t:"Speak as a student explaining what the school’s honor code means to you at an honor-council hearing."},
+    {k:"Audience",t:"Address your city council about a decision where the city charter matters."},
+    {k:"Situation",t:"Deliver a closing statement in a mock trial in your government class."}
+  ],
+  model:{twist:0,t:"Earlier today we heard the first line of our honor code: “Every student, every assignment, every day.” It’s a fine beginning. But when that code was written, I wasn’t really in that “every student.” Nobody who looked like me was in the yearbook that year. I used to think the writers just forgot. But through new teachers, new clubs, and a lot of hard conversations, I am finally in that “every student.” My faith in that code is real; it is earned; it is mine. And I will not sit here and watch it be bent, ignored, and erased."}
+},
+{
+  id:"reagan", year:1986, speaker:"Ronald Reagan", woman:false,
+  title:"Address on the Challenger Disaster",
+  context:"Reagan had been scheduled to deliver the State of the Union address that evening. Instead, he spoke to the nation from the Oval Office.",
+  source:"Ronald Reagan, address to the nation on the Space Shuttle Challenger, January 28, 1986. Excerpts; […] marks omitted text.",
+  hero:"The future doesn’t belong to the fainthearted; it belongs to the brave.",
+  excerpt:[
+    "And I want to say something to the schoolchildren of America who were watching the live coverage of the shuttle’s takeoff. I know it is hard to understand, but sometimes painful things like this happen. It’s all part of the process of exploration and discovery. It’s all part of taking a chance and expanding man’s horizons. The future doesn’t belong to the fainthearted; it belongs to the brave.",
+    "…",
+    "The crew of the space shuttle Challenger honored us by the manner in which they lived their lives. We will never forget them, nor the last time we saw them, this morning, as they prepared for their journey and waved goodbye and “slipped the surly bonds of earth” to “touch the face of God.”"
+  ],
+  spai:{
+    persona:{o:["The President acting as national consoler: part grieving citizen, part steady leader","A NASA engineer explaining a technical failure","A news anchor narrating the launch"],
+      w:"Reagan postponed the State of the Union. Here he speaks less as a policymaker than as comforter-in-chief."},
+    situation:{o:["The evening of January 28, 1986, hours after the Challenger broke apart shortly after launch","July 1969, after the moon landing","2003, after the Columbia disaster"],
+      w:"Millions had watched live, including schoolchildren, because teacher Christa McAuliffe was aboard."},
+    audience:{o:["A grieving nation, with a passage addressed directly to schoolchildren who watched","Only NASA employees","Congress, expecting a budget address"],
+      w:"He shifts audiences mid-speech to speak straight to children, and that shift shapes his simple diction."},
+    intent:{o:["To console the nation, honor the crew, and affirm that space exploration will continue","To assign blame for the accident","To announce the end of the space program"],
+      w:"Console, commemorate, commit: he grieves, honors, and then insists the mission goes on."}
+  },
+  choice:{l:"I know it is hard to understand, but sometimes painful things like this happen.",
+    q:"Why does Reagan shift to such simple language in this passage?",
+    o:["He addresses schoolchildren directly, fitting his diction to them and modeling how to talk to children about tragedy","He is running out of time and rushing","He wants to downplay the seriousness of the event"],
+    w:"Plain words and a gentle concession (“I know it is hard…”) suit young listeners. The adults overhearing are comforted too."},
+  diction:{l:"“slipped the surly bonds of earth” to “touch the face of God.”",
+    q:"What do Reagan’s closing quotations add?",
+    o:["An allusion to the World War II-era pilot’s poem “High Flight” that reframes the crew’s deaths as a transcendent ascent","A NASA description of orbital mechanics","A quotation from a critic of the space program"],
+    w:"The lines come from John Gillespie Magee Jr.’s poem about flying. Borrowing them lifts the ending from tragedy toward grace."},
+  syntax:{l:"The future doesn’t belong to the fainthearted; it belongs to the brave.",
+    q:"Which structure drives this sentence?",
+    o:["Antithesis: balanced clauses contrast the fainthearted and the brave","Polysyndeton: many “and”s in a row","A periodic sentence that delays its main clause"],
+    w:"Two matched clauses split by a semicolon. The contrast turns grief into a call for courage."},
+  features:[
+    {k:"directAddress",label:"Turn to address one specific group",tip:"“I want to say something to…”"},
+    {k:"antithesis",label:"Balanced antithesis",tip:"“doesn’t belong to…; it belongs to…”"},
+    {k:"shortSentence",label:"Plain, simple sentences",tip:"Short words for a young audience."},
+    {k:"quotedVoice",label:"A quoted line that lifts the ending",tip:"Close on someone else’s words."}
+  ],
+  twists:[
+    {k:"Audience",t:"Speak to your team’s youngest players after the captain suffers a season-ending injury."},
+    {k:"Situation",t:"Address the school after the senior trip is canceled because of a storm."},
+    {k:"Persona",t:"Speak as a museum director the morning after a fire damaged part of the collection."}
+  ],
+  model:{twist:0,t:"I want to say something to the freshmen on this team who watched Maya go down tonight. I know it is hard to understand, but sometimes painful things like this happen. It’s part of playing hard. It’s part of caring about something enough to risk it. The season doesn’t belong to the careful; it belongs to the ones who keep showing up. Maya honored us by the way she played every minute. We won’t forget her, or the last thing she yelled before the whistle: “Go get it.”"}
+},
+{
+  id:"clinton", year:1995, speaker:"Hillary Rodham Clinton", woman:true,
+  title:"Remarks to the UN Fourth World Conference on Women",
+  context:"Clinton, then First Lady, was honorary chair of the U.S. delegation to a UN conference attended by representatives of about 189 countries.",
+  source:"Hillary Rodham Clinton, remarks to the United Nations Fourth World Conference on Women, Beijing, September 5, 1995, as published by the White House. Excerpts; […] marks omitted text.",
+  hero:"Human rights are women’s rights and women’s rights are human rights.",
+  excerpt:[
+    "We come together in fields and in factories. In village markets and supermarkets. In living rooms and board rooms.",
+    "…",
+    "There are some who question the reason for this conference. Let them listen to the voices of women in their homes, neighborhoods, and workplaces.",
+    "…",
+    "These abuses have continued because, for too long, the history of women has been a history of silence. Even today, there are those who are trying to silence our words.",
+    "It is a violation of human rights when babies are denied food, or drowned, or suffocated, or their spines broken, simply because they are born girls. It is a violation of human rights when women and girls are sold into the slavery of prostitution.",
+    "…",
+    "If there is one message that echoes forth from this conference, let it be that human rights are women’s rights and women’s rights are human rights once and for all."
+  ],
+  spai:{
+    persona:{o:["The U.S. First Lady speaking as honorary chair of the American delegation, standing “with” women worldwide","A government official of the host country welcoming delegates","A UN interpreter"],
+      w:"Her visibility guaranteed press attention. Her “we” places her among the world’s women rather than above them."},
+    situation:{o:["1995, the UN Fourth World Conference on Women in Beijing, amid tension over the host government’s human rights record","1948, the adoption of the Universal Declaration of Human Rights","2017, the Women’s March in Washington"],
+      w:"The host government restricted activists and later limited coverage of the speech. Her list of abuses implicitly challenged it."},
+    audience:{o:["Delegates from roughly 189 nations, activists, and the global press","Only American voters","A classroom of students"],
+      w:"A multinational audience pushes her toward universal images (fields, factories, markets) that cross cultures and classes."},
+    intent:{o:["To establish that abuses against women are human rights violations, not private or cultural matters","To praise the host government’s policies","To argue that women’s issues should be handled separately from human rights"],
+      w:"The speech fuses two categories people kept apart. Once women’s rights are human rights, abuses can’t be dismissed as tradition."}
+  },
+  choice:{l:"Let them listen to the voices of women in their homes, neighborhoods, and workplaces.",
+    q:"How does Clinton respond to the conference’s critics here?",
+    o:["She declines to argue with them and instead tells them to listen, shifting authority to women’s own voices","She concedes the conference may be pointless","She names specific critics to embarrass them"],
+    w:"“Let them listen” is an imperative that ends the debate rather than joining it. The critics become the ones who must learn."},
+  diction:{l:"the history of women has been a history of silence",
+    q:"What does the repetition of “history” emphasize?",
+    o:["It makes women’s history and silence identical, so speaking at this conference becomes an act of breaking history","It suggests history is a boring subject","It praises silence as a virtue"],
+    w:"The repetition equates the two histories. The next sentence, about those still “trying to silence our words,” shows the silence continuing."},
+  syntax:{l:"In village markets and supermarkets. In living rooms and board rooms.",
+    q:"Why does Clinton use these fragments with paired places?",
+    o:["Short parallel fragments pair humble and powerful settings, showing women gather at every economic level","They are grammatical errors she failed to edit","They slow the speech down to build suspense"],
+    w:"Village market / supermarket; living room / board room. Each pair bridges poor and rich, private and public: a picture of unity for a global audience."},
+  features:[
+    {k:"anaphora",label:"Anaphora for a list of wrongs",tip:"“It is a violation of human rights when…”"},
+    {k:"manual",label:"Chiasmus as a slogan",tip:"“human rights are women’s rights and women’s rights are human rights”"},
+    {k:"shortSentence",label:"Paired-place fragments",tip:"“In living rooms and board rooms.”"},
+    {k:"inclusive",label:"Inclusive “we / our”",tip:"Speak with your audience, not just for it."}
+  ],
+  twists:[
+    {k:"Persona",t:"Speak as a student representative to your district about access to mental-health support."},
+    {k:"Audience",t:"Address a global youth climate summit made up of students from dozens of countries."},
+    {k:"Situation",t:"Speak at a town meeting about a factory polluting the river near your school."}
+  ],
+  model:{twist:0,t:"We struggle in hallways and in bedrooms. In honors classes and in shop class. In group chats and at empty lunch tables. There are some who question whether this is a real crisis. Let them listen to students on counseling waitlists, in locker rooms, in late-night searches. It is a failure of care when a student waits six weeks to see a counselor. It is a failure of care when the only help offered is a pamphlet. If there is one message that leaves this meeting tonight, let it be that student health is mental health and mental health is student health, once and for all."}
+},
+{
+  id:"obama", year:2015, speaker:"Barack Obama", woman:false,
+  title:"Remarks at the 50th Anniversary of the Selma Marches",
+  context:"Obama spoke at the Edmund Pettus Bridge in Selma, Alabama, with veterans of the 1965 march, including Representative John Lewis, among the crowd.",
+  source:"Barack Obama, remarks at the 50th anniversary of the Selma to Montgomery marches, Selma, Alabama, March 7, 2015. Excerpts; […] marks omitted text.",
+  hero:"Our march is not yet finished, but we’re getting closer.",
+  excerpt:[
+    "What greater expression of faith in the American experiment than this, what greater form of patriotism is there than the belief that America is not yet finished, that we are strong enough to be self-critical, that each successive generation can look upon our imperfections and decide that it is in our power to remake this nation to more closely align with our highest ideals?",
+    "…",
+    "Because Selma shows us that America is not the project of any one person. Because the single-most powerful word in our democracy is the word “We.” “We The People.” “We Shall Overcome.” “Yes We Can.” That word is owned by no one. It belongs to everyone.",
+    "…",
+    "Fifty years from Bloody Sunday, our march is not yet finished, but we’re getting closer. Two hundred and thirty-nine years after this nation’s founding our union is not yet perfect, but we are getting closer."
+  ],
+  spai:{
+    persona:{o:["The first Black president, speaking as both national leader and heir to the marchers","A historian giving a neutral lecture","A senator campaigning for votes"],
+      w:"Obama presents his presidency as made possible by those who marched. He speaks as inheritor and as head of state."},
+    situation:{o:["March 2015, at the Edmund Pettus Bridge on the 50th anniversary of Bloody Sunday","1965, the day of the original march","2009, his first inauguration"],
+      w:"Weeks earlier a public figure had questioned whether Obama loved America. The speech answers by redefining patriotism."},
+    audience:{o:["A large crowd at the bridge, including march veterans and a former president, plus a national audience","Only residents of Selma","International diplomats"],
+      w:"Veterans of the march stand nearby, making the past physically present as he speaks."},
+    intent:{o:["To redefine patriotism as the ongoing work of self-criticism and reform, and to call listeners to continue the march","To declare that racial injustice has ended","To criticize the marchers’ tactics"],
+      w:"His central claim: questioning America’s flaws is the highest form of loving it."}
+  },
+  choice:{l:"the belief that America is not yet finished",
+    q:"Why does Obama define patriotism as believing America is “not yet finished”?",
+    o:["It answers people who equate patriotism with uncritical praise, making protest and reform the truest love of country","It suggests the country is failing and should be abandoned","It avoids taking any position on patriotism"],
+    w:"He reclaims “patriotism” from those who used it to silence dissent. The marchers become model patriots."},
+  diction:{l:"the single-most powerful word in our democracy is the word “We.”",
+    q:"What effect does focusing on the single word “We” have?",
+    o:["It links the Constitution, the civil rights anthem, and his own campaign slogan, claiming shared ownership of American ideals","It shows the speech is about one person’s achievements","It points out a grammar rule"],
+    w:"“We the People,” “We Shall Overcome,” “Yes We Can”: three eras joined by one word, which he says “belongs to everyone.”"},
+  syntax:{l:"Fifty years from Bloody Sunday, our march is not yet finished, but we’re getting closer.",
+    q:"How does pairing this sentence with the next one build meaning?",
+    o:["Parallel structure (“not yet…, but…getting closer”) repeats across two time spans, making progress feel steady but unfinished","The two sentences contradict each other","The structure is a list of unrelated statistics"],
+    w:"Fifty years, then 239 years: the same frame applied to two scales of time. The refrain balances honesty about failure with hope."},
+  features:[
+    {k:"question",label:"A long rhetorical question",tip:"Stack several “that…” clauses before the question mark."},
+    {k:"longSentence",label:"A sweeping long sentence (30+ words)",tip:"Let one sentence accumulate."},
+    {k:"quotedVoice",label:"Thread quotations through one key word",tip:"Like “We” in three phrases."},
+    {k:"antithesis",label:"A “not yet…, but…” refrain",tip:"Admit the flaw, then the hope."}
+  ],
+  twists:[
+    {k:"Persona",t:"Speak as the first person in your family to graduate from high school, at the ceremony."},
+    {k:"Audience",t:"Speak at your school’s 50th anniversary to alumni, current students, and teachers."},
+    {k:"Situation",t:"Speak at a community rally about something your town still needs to fix."}
+  ],
+  model:{twist:0,t:"What greater way to honor my family is there than this—the belief that our story is not yet finished, that we are strong enough to admit what was hard, that each of us can look at where we started and decide it is in our power to go further? Because this diploma is not the project of any one person. The most powerful word on this stage is “our.” “Our kitchen table.” “Our night shifts.” “Our turn.” That word belongs to my mother as much as to me. Four years from my first day here, my education is not yet finished, but I’m getting closer."}
+},
+{
+  id:"aoc", year:2020, speaker:"Alexandria Ocasio-Cortez", woman:true,
+  title:"Remarks on a Point of Personal Privilege",
+  context:"Ocasio-Cortez, a representative from New York, responded on the House floor after a colleague addressed an insult he had directed at her on the Capitol steps.",
+  source:"Alexandria Ocasio-Cortez, remarks on a point of personal privilege, U.S. House of Representatives, July 23, 2020. Excerpts; […] marks omitted text.",
+  hero:"Treating people with dignity and respect makes a decent man.",
+  excerpt:[
+    "I do not need Representative Yoho to apologize to me. Clearly he does not want to. Clearly when given the opportunity he will not and I will not stay up late at night waiting for an apology from a man who has no remorse over calling women and using abusive language towards women, but what I do have issue with is using women, our wives and daughters, as shields and excuses for poor behavior.",
+    "…",
+    "I am two years younger than Mr. Yoho’s youngest daughter. I am someone’s daughter too. My father, thankfully, is not alive to see how Mr. Yoho treated his daughter.",
+    "…",
+    "And so what I believe is that having a daughter does not make a man decent. Having a wife does not make a decent man. Treating people with dignity and respect makes a decent man."
+  ],
+  spai:{
+    persona:{o:["A young congresswoman speaking both as a member of the House and as “someone’s daughter”","A political commentator analyzing the incident from outside","Representative Yoho’s spokesperson"],
+      w:"She claims institutional standing (a formal point of personal privilege) and personal standing (a daughter), turning his family-man defense back on him."},
+    situation:{o:["July 2020, the day after a colleague’s floor statement about an insult he had directed at her","Her first day in Congress in 2019","A campaign debate before her election"],
+      w:"Representative Ted Yoho had confronted her on the Capitol steps and was reported to have used a vulgar slur. His statement cited his wife and daughters while denying it."},
+    audience:{o:["House colleagues, viewers at home, and women and girls who have faced similar abuse","Only Representative Yoho, in private","Her campaign donors"],
+      w:"Elsewhere in the speech she says she could not let girls and victims of verbal abuse see the excuse accepted."},
+    intent:{o:["To reject the idea that being a husband and father proves decency, and to refuse to let abusive language be normalized","To demand that Yoho resign immediately","To ask colleagues to forget the incident"],
+      w:"She says outright that she doesn’t need his apology. Her target is the excuse itself."}
+  },
+  choice:{l:"I do not need Representative Yoho to apologize to me.",
+    q:"Why does she begin by declining an apology?",
+    o:["Refusing the apology takes away his control of the outcome and shifts the focus from her feelings to the larger pattern","She is signaling that the matter is unimportant","She wants to end the debate quickly"],
+    w:"If she demanded an apology, the story would become whether he gave one. By declining it, she controls the frame."},
+  diction:{l:"as shields and excuses for poor behavior",
+    q:"What does the word “shields” suggest?",
+    o:["A metaphor implying he hid behind his wife and daughters, using them as cover instead of honoring them","A literal reference to Capitol security","A compliment to his family’s strength"],
+    w:"A shield is something you hold in front of yourself. The metaphor makes the defense look evasive and self-protective."},
+  syntax:{l:"having a daughter does not make a man decent. Having a wife does not make a decent man. Treating people with dignity and respect makes a decent man.",
+    q:"How does the structure of these three sentences build her argument?",
+    o:["Two parallel negations followed by an affirmative definition, with a word-order flip (“a man decent” / “a decent man”), redefine decency","Three unrelated facts about her family","One long sentence that blurs the claims together"],
+    w:"Negate, negate, define. The slight chiastic shift between the first two sentences keeps the repetition from sounding mechanical."},
+  features:[
+    {k:"firstPerson",label:"A personal stake in “I”",tip:"“I am someone’s daughter too.”"},
+    {k:"anaphora",label:"Negate, negate, define",tip:"“X does not make… Y does not make… Z makes…”"},
+    {k:"manual",label:"A metaphor that exposes an excuse",tip:"“shields”"},
+    {k:"shortSentence",label:"Short declaratives after a long sentence",tip:"Vary sentence length for force."}
+  ],
+  twists:[
+    {k:"Audience",t:"Address a school board after an administrator excused a coach’s treatment of players because of his winning record."},
+    {k:"Persona",t:"Speak as a student whose classmate excused a cruel comment by pointing to his friendships."},
+    {k:"Situation",t:"Respond at a class meeting after someone offered a non-apology to the whole class."}
+  ],
+  model:{twist:0,t:"I do not need Coach Daniels to apologize to me. Clearly he does not think he needs to. What I do have an issue with is using trophies as shields and excuses for how players are treated. I am a sophomore. I am somebody’s kid too. And so what I believe is this: winning a title does not make a good coach. Winning ten titles does not make a good coach. Treating players with dignity makes a good coach."}
 }
 ];
 
-const POOLS = {
-  audience:[
-    {v:'Ninth graders at a pep assembly',tip:'Shorter sentences, references they know, energy over formality.'},
-    {v:'A skeptical city council',tip:'Expect counterarguments. Lead with evidence and practical stakes; trim grand abstractions.'},
-    {v:'Followers on a short-video app',tip:'You have seconds. Hook first, one memorable line, casual diction, direct address.'},
-    {v:'Grieving families',tip:'Gentle pacing, concrete memory, no blame. Pathos must feel earned, not staged.'},
-    {v:'A rival nation’s diplomats',tip:'Measured wording—every word may be read as policy. Firm without insult.'},
-    {v:'Brand-new employees on day one',tip:'Welcoming, practical, forward-looking. Persuade them to belong.'}],
-  purpose:[
-    {v:'To console',tip:'Shift from demands to comfort. Swap imperatives for reassurance and shared memory.'},
-    {v:'To call for immediate action',tip:'Add imperatives, a clear ask and urgency. Name exactly what you want done.'},
-    {v:'To apologize',tip:'Own the error plainly. Avoid passive voice that hides responsibility (“mistakes were made”).'},
-    {v:'To sell a product',tip:'Turn ideals into benefits. The listener’s desire becomes the center.'},
-    {v:'To warn',tip:'Name the danger and the cost of ignoring it. “If…then” structures help.'},
-    {v:'To celebrate',tip:'Praise, gratitude, elevated diction. Look back with pride before looking ahead.'}],
-  occasion:[
-    {v:'A graduation ceremony',tip:'Audiences expect hope, transition and advice—and tolerate a little idealism.'},
-    {v:'A funeral eulogy',tip:'Restraint matters. Specific memories beat sweeping claims.'},
-    {v:'A protest rally',tip:'Chantable lines, repetition, call-and-response. Crowds need rhythm.'},
-    {v:'A 30-second commercial',tip:'Compress to one idea. Every word must earn its place.'},
-    {v:'A courtroom closing argument',tip:'Logos leads. Tie each emotional appeal to evidence the jury has seen.'},
-    {v:'A group text thread',tip:'Fragments and informal tone. Grand rhetoric reads as sarcasm here—use that on purpose if you want.'}],
-  persona:[
-    {v:'A humble newcomer',tip:'Hedge, credit others, admit what you don’t know. Ethos comes from modesty.'},
-    {v:'An outraged insider',tip:'You know the system and you’re furious. Specific insider details plus heated diction.'},
-    {v:'A weary veteran',tip:'Short sentences, earned authority, little ornament.'},
-    {v:'A stand-up comedian',tip:'Exaggeration, timing, self-deprecation. Humor can still persuade.'},
-    {v:'A coach at halftime',tip:'Second person, imperatives, team language: “we,” “us,” “right now.”'},
-    {v:'A cautious scientist',tip:'Qualifiers, data, precise terms. Persuade through credibility, not passion.'}]
+/* ------------------------------------------------------------------ */
+const ROUNDS = ["Read the room","Choices and effects","Diction and syntax","Imitation lab"];
+const SPAI = {
+  persona:{label:"Persona",q:"Who is speaking, and what persona or role does the speaker take on?"},
+  situation:{label:"Situation",q:"What situation or occasion prompts this speech?"},
+  audience:{label:"Audience",q:"Who is the primary audience?"},
+  intent:{label:"Intent",q:"What is the speaker’s main purpose?"}
 };
-const DIMS = ['audience','purpose','occasion','persona'];
-const DIM_LABEL = {audience:'Audience',purpose:'Purpose',occasion:'Occasion',persona:'Persona'};
-const SIT_Q = {
-  audience:'Who is the audience?',
-  purpose:'What is the speaker’s purpose?',
-  occasion:'What is the occasion?',
-  persona:'What persona does the speaker build?'
-};
-const TOPICS = ['phones in class','the cafeteria','senior year','a group project','the playoffs','social media','homework','a school dress code'];
+const RANKS = [[0,"Listener"],[150,"Note-taker"],[400,"Speechwriter"],[700,"Orator"],[1000,"Rhetor"]];
+const byId = Object.fromEntries(SPEECHES.map(s=>[s.id,s]));
+const app = document.getElementById("app");
+const UI = {round:{}};
 
-/* ---------- Imitation checks ---------- */
-const STOP = new Set('the a an and or but of to in on for with at by from is are was were be been it that this as so not do does can will what if'.split(' '));
-const toks = t => (t.toLowerCase().replace(/’/g,"'").match(/[a-z']+/g) || []);
-const clauses = t => t.split(/—|–|--|;|,|:|\.\.\.|…/).map(s => s.trim()).filter(Boolean);
-const sentences = t => t.split(/[.!?;]+/).map(s => s.trim()).filter(s => toks(s).length);
-function sameOpeners(t){
-  const c = {}; let max = 0;
-  clauses(t).forEach(cl => { const w = toks(cl).slice(0,2).join(' '); if (w.split(' ').length===2){ c[w]=(c[w]||0)+1; max=Math.max(max,c[w]); } });
-  return max >= 3;
-}
-function repeatsAfter(t, word){
-  const i = t.toLowerCase().search(new RegExp('\\b'+word+'\\b'));
-  if (i < 0) return false;
-  const after = toks(t.slice(i)).filter(w => w.length>2 && !STOP.has(w));
-  const c = {}; return after.some(w => (c[w]=(c[w]||0)+1) >= 2);
-}
-function repeatInSentence(t){
-  return sentences(t).some(s => { const c={}; return toks(s).filter(w=>w.length>=4&&!STOP.has(w)).some(w => (c[w]=(c[w]||0)+1)>=2); });
-}
-function antimetabole(t){
-  const w = toks(t).filter(x => !STOP.has(x) && x.length>=2);
-  const first={}, last={}, count={};
-  w.forEach((x,i)=>{ if(!(x in first)) first[x]=i; last[x]=i; count[x]=(count[x]||0)+1; });
-  const keys = Object.keys(count).filter(k => count[k]>=2);
-  for (const a of keys) for (const b of keys){
-    if (a===b) continue;
-    if (first[a] < first[b] && first[b] < last[b] && last[b] < last[a]){
-      // b must reappear before the final a, after the first b
-      const mid = w.slice(first[b]+1, last[a]);
-      if (mid.includes(a) || last[b] > first[b]) return true;
-    }
-  }
-  return false;
-}
-const NATURE = /\b(sun|moon|river|wind|snow|mountain|sky|rain|star|stars|earth|tree|trees|night|dawn|dusk|sea|ocean|storm|fire|stone|field|winter|spring|summer|autumn|leaves|grass|cloud|clouds|sunrise|sunset)\b/i;
-
-const CHECKS = {
-  tilbury:{auto:[
-      ['Opens with a concession (“I know,” “I admit,” “Granted,” “True”)', t => /\b(i know|i admit|i may|granted|true,|it[’']s true|maybe)\b/i.test(t)],
-      ['Turns with “but”', t => /\bbut\b/i.test(t)],
-      ['Repeats a key word after the turn to amplify it', t => repeatsAfter(t,'but')]],
-    self:['The strength I claim directly answers the weakness I admitted']},
-  henry:{auto:[
-      ['Asks a rhetorical question', t => /\?/.test(t)],
-      ['Sets yourself apart (“as for me,” “but I”)', t => /\bas for (me|us|myself)\b|\bbut (i|me)\b/i.test(t)],
-      ['Ends on an either/or', t => { const i=t.toLowerCase().search(/\bas for\b|\bbut (i|me)\b/); return i>=0 && /\bor\b/i.test(t.slice(i)); }]],
-    self:['My question makes the cautious choice sound costly']},
-  douglass:{auto:[
-      ['Asks “What, to the ___, is your ___?”', t => /\bwhat,?\s+to\s+(the|a|an|my|our|every)\b[^?]*\?/i.test(t)],
-      ['Answers your own question', t => /\b(i answer|i reply|the answer)\b/i.test(t)],
-      ['Uses “your” to separate yourself from the audience', t => /\byour\b/i.test(t)]],
-    self:['The answer turns the thing being celebrated against itself']},
-  lincoln:{auto:[
-      ['Three clauses open with the same words (anaphora)', t => sameOpeners(t)],
-      ['Clauses are separated by dashes or commas', t => ((t.match(/—|–|--|,/g)||[]).length >= 2)]],
-    self:['Each verb is stronger or more serious than the one before','All three clauses land on one shared object']},
-  joseph:{auto:[
-      ['Opens by calling for attention (“Hear me,” “Listen”)', t => /^\s*(hear|listen|look|remember|see|know)\b/i.test(t)],
-      ['Uses short sentences (3+ sentences, averaging under 9 words)', t => { const s=sentences(t); return s.length>=3 && s.reduce((n,x)=>n+toks(x).length,0)/s.length < 9; }],
-      ['Includes an image from the natural world', t => NATURE.test(t)]],
-    self:['My plain style makes the speaker sound honest, not weak']},
-  fdr:{auto:[
-      ['Repeats a key word within a sentence to redefine it', t => repeatInSentence(t)],
-      ['Follows with a dash or colon and three descriptors', t => { const p=t.split(/—|–|--|:/); return p.length>1 && (p.slice(1).join(' ').match(/,/g)||[]).length >= 2; }]],
-    self:['I shrink the problem into something listeners can control']},
-  jfk:{auto:[
-      ['Reverses two key words (antimetabole)', t => antimetabole(t)],
-      ['Builds a contrast with “not”', t => /\bnot\b|n[’']t\b/i.test(t)]],
-    self:['The second half is the call to action']}
-};
-
-/* ---------- State ---------- */
-const KEY = 'speechcraft-v1';
-let S = {pts:0,name:'',sit:{},ch:{},remix:[],imit:[]};
-try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
+/* ---------- storage ---------- */
+const KEY = "speechcraft-progress-v1";
+let S = null;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+if (!S || typeof S !== "object") S = {};
+S.name = S.name || ""; S.ans = S.ans || {}; S.write = S.write || {}; S.evals = S.evals || {};
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
 
-let cur = 'lincoln';
-let tab = 'situation';
-const optCache = {};
-const dials = {};
-let imitTopic = '';
+/* ---------- helpers ---------- */
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function hash(str){ let h = 2166136261; for (let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h,16777619); } return h>>>0; }
+function order(n, seed){ const idx=[...Array(n).keys()]; let s=seed||1; for(let i=n-1;i>0;i--){ s=(Math.imul(s,1664525)+1013904223)>>>0; const j=s%(i+1); [idx[i],idx[j]]=[idx[j],idx[i]]; } return idx; }
+function words(t){ return (String(t).match(/[A-Za-z0-9’'\-]+/g)||[]).length; }
+function sentences(t){ const c=String(t).replace(/\s+/g," ").trim(); if(!c) return []; return c.split(/(?<=[.!?][”"’]?)\s+(?=[“"‘(A-Z0-9])/).filter(s=>words(s)>0); }
 
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sp = () => SPEECHES.find(s => s.id === cur);
-const wc = t => (t.trim().match(/\S+/g)||[]).length;
-function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
-function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove('show'),2200); }
-function award(n,m){ S.pts+=n; save(); $('#pts').textContent=S.pts; toast(`+${n} points. ${m}`); }
-
-function progress(id){
-  const sit = DIMS.every(d => S.sit[id] && S.sit[id][d]);
-  const ch = [0,1].every(i => S.ch[id] && S.ch[id][i]);
-  const rx = S.remix.some(e => e.id===id);
-  const im = S.imit.some(e => e.id===id);
-  return [sit,ch,rx,im];
-}
-
-/* ---------- Render ---------- */
-function renderRail(){
-  $('#rail').innerHTML = SPEECHES.map(s => {
-    const p = progress(s.id);
-    return `<li><button data-id="${s.id}" aria-current="${s.id===cur}">
-      <span class="yr">${s.year}</span>
-      <span><span class="who">${esc(s.speaker)}</span>
-      <span class="pips" aria-label="${p.filter(Boolean).length} of 4 activities complete">${p.map(on=>`<span class="pip${on?' on':''}"></span>`).join('')}</span></span>
-    </button></li>`;
-  }).join('');
-}
-
-function renderStage(){
-  const s = sp(); const now = new Date();
-  const anniv = (now.getMonth()+1===s.date[0] && now.getDate()===s.date[1])
-    ? `<span class="anniv">Delivered ${now.getFullYear()-s.year} years ago today</span>` : '';
-  $('#stage').innerHTML = `${anniv}
-    <blockquote>${s.excerpt.map((p,i)=> (i? '<p class="gap" aria-hidden="true">…</p>':'') + `<p>${esc(p)}</p>`).join('')}</blockquote>
-    <p class="cite"><strong>${esc(s.speaker)}</strong>, ${esc(s.title)}, ${s.year}</p>
-    <details class="about"><summary>About this text</summary><p>${esc(s.note)}</p></details>`;
-}
-
-function renderTabs(){
-  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab===tab));
-  $('#stage').style.display = tab==='portfolio' ? 'none' : '';
-}
-
-function renderPanel(){
-  const p = $('#panel');
-  if (tab==='situation') p.innerHTML = situationHTML();
-  if (tab==='choices') p.innerHTML = choicesHTML();
-  if (tab==='remix') { p.innerHTML = remixHTML(); bindRemix(); }
-  if (tab==='imitate') { p.innerHTML = imitateHTML(); bindImitate(); }
-  if (tab==='portfolio') { p.innerHTML = portfolioHTML(); bindPortfolio(); }
-}
-
-function renderAll(){ renderRail(); renderStage(); renderTabs(); renderPanel(); }
-
-/* Situation */
-function sitOpts(id, d){
-  const k = id+d;
-  if (!optCache[k]){
-    const others = shuffle(SPEECHES.filter(x=>x.id!==id)).slice(0,3).map(x=>x.situation[d].a);
-    optCache[k] = shuffle([sp().situation[d].a, ...others]);
-  }
-  return optCache[k];
-}
-function situationHTML(){
-  const s = sp(); const done = S.sit[s.id] || {};
-  return `<p class="lede">Map the rhetorical situation. Each first-try correct answer earns 10 points.</p>` +
-  DIMS.map(d => {
-    const a = s.situation[d].a; const res = done[d];
-    const opts = sitOpts(s.id,d).map(o => {
-      let cls = '';
-      if (res){ if (o===a) cls='right'; else if (res.pick===o) cls='wrong'; }
-      return `<button class="opt ${cls}" data-sit="${d}" data-v="${esc(o)}" ${res?'disabled':''}>${esc(o)}</button>`;
-    }).join('');
-    const why = res ? `<p class="why ${res.ok?'':'miss'}">${res.ok?'Correct. ':'The answer: '+esc(a)+'. '}${esc(s.situation[d].why)}</p>` : '';
-    return `<div class="q"><h3>${SIT_Q[d]}</h3><div class="opts">${opts}</div>${why}</div>`;
-  }).join('');
-}
-
-/* Choices */
-function choicesHTML(){
-  const s = sp(); const done = S.ch[s.id] || {};
-  return `<p class="lede">Compare the speaker’s actual wording with a flattened revision, then decide why the original choice works for this audience, purpose and occasion. First-try correct answers earn 15 points.</p>` +
-  s.choices.map((c,i) => {
-    const res = done[i];
-    const opts = (optCache[s.id+'c'+i] ||= shuffle(c.opts.map((o,j)=>j)));
-    const html = opts.map(j => {
-      const o = c.opts[j]; let cls='', fb='';
-      if (res){ if (o.ok) cls='right'; else if (res.pick===j) cls='wrong'; if (o.ok || res.pick===j) fb=`<span class="fb">${esc(o.fb)}</span>`; }
-      return `<button class="opt ${cls}" data-ch="${i}" data-j="${j}" ${res?'disabled':''}>${esc(o.t)}${fb}</button>`;
-    }).join('');
-    return `<div class="q">
-      <div class="pair">
-        <figure class="orig"><figcaption>What ${esc(s.speaker.split(' (')[0])} said</figcaption><blockquote>${esc(c.orig)}</blockquote></figure>
-        <figure><figcaption>A flattened revision</figcaption><blockquote>${esc(c.alt)}</blockquote></figure>
-      </div>
-      <h3>${esc(c.q)}</h3><div class="opts">${html}</div></div>`;
-  }).join('');
-}
-
-/* Remix */
-function getDials(){ return dials[cur] ||= {audience:0,purpose:0,occasion:0,persona:0}; }
-function dialLabel(d,i){ return i===0 ? sp().dial[d] : POOLS[d][i-1].v; }
-function remixHTML(){
-  const s = sp(); const D = getDials();
-  const changed = DIMS.filter(d => D[d]>0);
-  const channels = DIMS.map(d => `
-    <div class="channel${D[d]?' changed':''}">
-      <label for="f-${d}">${DIM_LABEL[d]}</label>
-      <input type="range" id="f-${d}" min="0" max="6" step="1" value="${D[d]}" data-dim="${d}" aria-valuetext="${esc(dialLabel(d,D[d]))}">
-      <output for="f-${d}" id="o-${d}">${esc(dialLabel(d,D[d]))}${D[d]===0?' <span class="orig-tag">(original)</span>':''}</output>
-    </div>`).join('');
-  const tips = changed.length
-    ? `<ul class="tips">${changed.map(d=>`<li><b>${DIM_LABEL[d]}: ${esc(POOLS[d][D[d]-1].v)}.</b> ${esc(POOLS[d][D[d]-1].tip)}</li>`).join('')}</ul>`
-    : '';
-  const brief = changed.length
-    ? `<div class="brief">Rewrite for <b>${esc(dialLabel('audience',D.audience))}</b> · purpose: <b>${esc(dialLabel('purpose',D.purpose))}</b> · occasion: <b>${esc(dialLabel('occasion',D.occasion))}</b> · persona: <b>${esc(dialLabel('persona',D.persona))}</b></div>`
-    : `<p class="msg">Slide at least one fader away from the original to change the rhetorical situation.</p>`;
-  return `<p class="lede">The mixing board holds the speech’s rhetorical situation. Slide a fader to change one element, then rewrite the line so it fits. Saved remixes earn 20 points.</p>
-  <div class="board">
-    <div class="board-head"><h3>Rhetorical situation</h3>
-      <div class="board-btns">
-        <button class="btn" id="spin1">Shuffle one</button>
-        <button class="btn" id="spinAll">Shuffle all</button>
-        <button class="btn" id="reset">Reset</button>
-      </div></div>
-    ${channels}
-  </div>
-  ${brief}
-  ${tips}
-  <p class="target">${esc(s.key)}</p>
-  <label class="field" for="rw">Your rewrite <span class="hint">— keep the core idea, change the choices</span></label>
-  <textarea id="rw" class="serif" placeholder="Write your version here…" ${changed.length?'':'disabled'}></textarea>
-  <div class="count" id="rwc">0 words (aim for 12+)</div>
-  <label class="field" for="rf">Explain your choices <span class="hint">— what did you change, and why does it fit the new situation?</span></label>
-  <textarea id="rf" placeholder="I changed… because the new audience/purpose/occasion/persona…" ${changed.length?'':'disabled'}></textarea>
-  <div class="count" id="rfc">0 words (aim for 15+)</div>
-  <ul class="checks">
-    ${['My diction fits the new audience','My sentence structure suits the new occasion','My purpose is clear in what I ask of listeners','My persona sounds consistent from start to finish']
-      .map((c,i)=>`<li><input type="checkbox" id="sc${i}"><label for="sc${i}">${c}</label></li>`).join('')}
-  </ul>
-  <div class="actions"><button class="btn primary" id="saveRemix" ${changed.length?'':'disabled'}>Save remix</button><span class="msg" id="rmsg"></span></div>`;
-}
-function bindRemix(){
-  const D = getDials();
-  document.querySelectorAll('input[type=range]').forEach(r => r.addEventListener('change', e => {
-    D[e.target.dataset.dim] = +e.target.value; keepText(() => renderPanel());
-  }));
-  document.querySelectorAll('input[type=range]').forEach(r => r.addEventListener('input', e => {
-    const d=e.target.dataset.dim, v=+e.target.value;
-    $('#o-'+d).innerHTML = esc(dialLabel(d,v)) + (v===0?' <span class="orig-tag">(original)</span>':'');
-  }));
-  $('#spin1').onclick = () => { const d = DIMS[Math.floor(Math.random()*4)]; D[d] = 1+Math.floor(Math.random()*6); keepText(()=>renderPanel()); };
-  $('#spinAll').onclick = () => { DIMS.forEach(d => D[d] = 1+Math.floor(Math.random()*6)); keepText(()=>renderPanel()); };
-  $('#reset').onclick = () => { DIMS.forEach(d => D[d]=0); renderPanel(); };
-  const rw=$('#rw'), rf=$('#rf');
-  const upd = () => { $('#rwc').textContent = `${wc(rw.value)} words (aim for 12+)`; $('#rfc').textContent = `${wc(rf.value)} words (aim for 15+)`; };
-  rw.oninput = rf.oninput = upd; upd();
-  $('#saveRemix').onclick = () => {
-    const m = $('#rmsg');
-    if (wc(rw.value) < 12){ m.className='msg bad'; m.textContent='Add more to your rewrite—at least 12 words.'; return; }
-    if (wc(rf.value) < 15){ m.className='msg bad'; m.textContent='Explain your choices in at least 15 words.'; return; }
-    S.remix.push({id:cur, when:new Date().toLocaleString(), situation:DIMS.map(d=>`${DIM_LABEL[d]}: ${dialLabel(d,D[d])}`), text:rw.value.trim(), refl:rf.value.trim()});
-    award(20,'Remix saved to your portfolio.');
-    renderRail(); renderPanel();
-  };
-}
-function keepText(fn){
-  const a = $('#rw') ? $('#rw').value : '', b = $('#rf') ? $('#rf').value : '';
-  fn();
-  if ($('#rw') && !$('#rw').disabled){ $('#rw').value=a; $('#rf').value=b; $('#rw').dispatchEvent(new Event('input')); }
-}
-
-/* Imitate */
-function imitateHTML(){
-  const s = sp(); const C = CHECKS[s.id];
-  return `<div class="device"><h3>${esc(s.imitate.device)}</h3><p class="lede" style="margin:0">${esc(s.imitate.how)}</p></div>
-  <p class="target">${esc(s.key)}</p>
-  <div class="skeleton" aria-label="Sentence skeleton">${esc(s.imitate.skeleton)}</div>
-  <p class="msg" style="margin:0">Choose your own topic, or try one of these:</p>
-  <div class="topics">${TOPICS.map(t=>`<button class="chip" data-topic="${esc(t)}" aria-pressed="${t===imitTopic}">${esc(t)}</button>`).join('')}</div>
-  <label class="field" for="im">Your imitation${imitTopic?` <span class="hint">— topic: ${esc(imitTopic)}</span>`:''}</label>
-  <textarea id="im" class="serif" placeholder="Borrow the structure, not the words."></textarea>
-  <ul class="checks" id="lamps">
-    ${C.auto.map((c,i)=>`<li><span class="lamp" id="lamp${i}" aria-hidden="true"></span><span>${esc(c[0])}<span class="sr" id="lampsr${i}"> (not yet)</span></span></li>`).join('')}
-    ${C.self.map((c,i)=>`<li><input type="checkbox" id="is${i}"><label for="is${i}">${esc(c)}</label></li>`).join('')}
-  </ul>
-  <p class="msg">The lights check your structure automatically; the boxes are yours to judge honestly. Saved imitations earn 25 points.</p>
-  <div class="actions"><button class="btn primary" id="saveIm" disabled>Save imitation</button><span class="msg" id="imsg"></span></div>`;
-}
-function bindImitate(){
-  const C = CHECKS[cur]; const im = $('#im');
-  const run = () => {
-    const t = im.value; let all = t.trim().length>0;
-    C.auto.forEach((c,i) => { const ok = t.trim() && c[1](t); $('#lamp'+i).classList.toggle('on',!!ok); $('#lampsr'+i).textContent = ok?' (met)':' (not yet)'; if(!ok) all=false; });
-    const selfOk = C.self.every((_,i)=>$('#is'+i).checked);
-    $('#saveIm').disabled = !(all && selfOk);
-  };
-  im.oninput = run;
-  C.self.forEach((_,i)=> $('#is'+i).onchange = run);
-  document.querySelectorAll('.chip').forEach(b => b.onclick = () => { const v=im.value; imitTopic = imitTopic===b.dataset.topic?'':b.dataset.topic; renderPanel(); $('#im').value=v; $('#im').dispatchEvent(new Event('input')); });
-  $('#saveIm').onclick = () => {
-    S.imit.push({id:cur, when:new Date().toLocaleString(), device:sp().imitate.device, topic:imitTopic, text:im.value.trim()});
-    award(25,'Imitation saved to your portfolio.');
-    renderRail(); renderPanel();
-  };
-  run();
-}
-
-/* Portfolio */
-function portfolioText(){
-  const name = S.name || '(no name)';
-  let out = `Speechcraft portfolio: ${name}\nPoints: ${S.pts}\n\n`;
-  S.remix.forEach(e => { const s=SPEECHES.find(x=>x.id===e.id); out += `REMIX: ${s.speaker}, ${s.title}\n${e.situation.join('\n')}\nRewrite: ${e.text}\nReflection: ${e.refl}\n\n`; });
-  S.imit.forEach(e => { const s=SPEECHES.find(x=>x.id===e.id); out += `IMITATION: ${e.device} (${s.speaker})${e.topic?' on '+e.topic:''}\n${e.text}\n\n`; });
-  return out.trim();
-}
-function portfolioHTML(){
-  const done = SPEECHES.reduce((n,s)=>n+progress(s.id).filter(Boolean).length,0);
-  const entries = [
-    ...S.remix.map((e,i)=>({k:'r',i,e})),
-    ...S.imit.map((e,i)=>({k:'m',i,e}))
+function questions(sp){
+  return [
+    ["persona","situation","audience","intent"].map(k => ({id:k, label:SPAI[k].label, q:SPAI[k].q, o:sp.spai[k].o, w:sp.spai[k].w})),
+    [{id:"choice", label:"Choice and effect", ...sp.choice}],
+    [{id:"diction", label:"Diction", ...sp.diction},{id:"syntax", label:"Syntax", ...sp.syntax}]
   ];
-  const list = entries.length ? entries.map(({k,e}) => {
-    const s = SPEECHES.find(x=>x.id===e.id);
-    return k==='r'
-      ? `<article class="entry"><h4>Remix of ${esc(s.speaker)}</h4><div class="meta">${e.situation.map(esc).join('; ')}</div><p class="text">${esc(e.text)}</p><p class="refl"><b>Why:</b> ${esc(e.refl)}</p></article>`
-      : `<article class="entry"><h4>${esc(e.device)} after ${esc(s.speaker)}</h4><div class="meta">${e.topic?'Topic: '+esc(e.topic)+'. ':''}${esc(e.when)}</div><p class="text">${esc(e.text)}</p></article>`;
-  }).join('') : `<div class="empty">Nothing saved yet. Save a remix or an imitation and it will appear here, ready to turn in.</div>`;
-  return `<p class="lede">${done} of ${SPEECHES.length*4} activities complete. Add your name, then copy your work to turn in.</p>
-  <label class="field" for="nm">Your name</label>
-  <input type="text" id="nm" value="${esc(S.name)}" autocomplete="name">
-  <div class="actions"><button class="btn primary" id="copyAll" ${entries.length?'':'disabled'}>Copy portfolio</button><span class="msg" id="pmsg"></span></div>
-  <textarea id="ptext" class="sr" aria-hidden="true" tabindex="-1" readonly></textarea>
-  <div style="margin-top:1.25rem">${list}</div>
-  <div class="actions" style="margin-top:2rem"><button class="btn" id="wipe">Start over (clears points and work)</button></div>`;
 }
-function bindPortfolio(){
-  $('#nm').oninput = e => { S.name = e.target.value; save(); };
-  $('#copyAll').onclick = async () => {
-    const t = portfolioText(); const m = $('#pmsg');
-    try { await navigator.clipboard.writeText(t); m.className='msg good'; m.textContent='Copied. Paste it into your assignment.'; }
-    catch(e){
-      const ta=$('#ptext'); ta.value=t; ta.className=''; ta.style.minHeight='14rem'; ta.removeAttribute('aria-hidden'); ta.focus(); ta.select();
-      let ok=false; try{ ok=document.execCommand('copy'); }catch(_){}
-      m.className='msg'; m.textContent = ok ? 'Copied. Paste it into your assignment.' : 'Your portfolio is selected below. Press Ctrl+C (or ⌘+C) to copy it.';
+function ans(sp,qid){ return S.ans[sp.id+":"+qid] || {tries:0, wrong:[], done:false, pts:0}; }
+function roundDone(sp,r){
+  if (r===3) return (S.write[sp.id]?.pts||0) > 0;
+  const qsDone = questions(sp)[r].every(q => ans(sp,q.id).done);
+  if (r===1) return qsDone && (S.evals[sp.id]?.pts||0) > 0;
+  return qsDone;
+}
+function speechScore(sp){
+  let t = 0;
+  for (const k in S.ans) if (k.startsWith(sp.id+":")) t += S.ans[k].pts||0;
+  t += S.write[sp.id]?.pts||0;
+  t += S.evals[sp.id]?.pts||0;
+  return t;
+}
+function total(){ return SPEECHES.reduce((a,s)=>a+speechScore(s),0); }
+function rankFor(p){ let r = RANKS[0][1]; for (const [min,name] of RANKS) if (p>=min) r=name; return r; }
+function updateBar(){
+  const p = total();
+  document.getElementById("pts").textContent = p;
+  document.getElementById("rank").textContent = rankFor(p);
+}
+
+/* ---------- style detectors for the imitation lab ---------- */
+const DETECT = {
+  anaphora: t => {
+    const parts = String(t).split(/(?<=[.!?;:])\s+|—|\n+/).map(s=>s.trim().toLowerCase().replace(/^[“"‘(]+/,"")).filter(Boolean);
+    const seen = {};
+    for (const p of parts){
+      const w = p.split(/\s+/).slice(0,2);
+      if (w.length<2) continue;
+      const k = w.join(" ").replace(/[^a-z’' ]/g,"");
+      seen[k] = (seen[k]||0)+1;
+      if (seen[k]>=2) return true;
     }
-  };
-  $('#wipe').onclick = () => {
-    if (!confirm('Clear all points and saved work?')) return;
-    S = {pts:0,name:S.name,sit:{},ch:{},remix:[],imit:[]}; save(); $('#pts').textContent=0; renderAll();
-  };
+    return false;
+  },
+  antithesis: t => /\bnot\b[^.!?]{0,90}\bbut\b/i.test(t) || /,\s*not\s+[a-z]/i.test(t) || /\b(doesn’t|doesn't|does not|isn’t|isn't|is not)\b[^.!?]{0,70};\s*(it|they|we|she|he)\b/i.test(t),
+  tricolon: t => sentences(t).some(s => {
+    const seg = s.split(/[,;]/).map(x => words(x.replace(/^\s*(and|or)\s+/i,"")));
+    let run = 0;
+    for (const n of seg){ if (n>0 && n<=7){ run++; if (run>=3) return true; } else run = 0; }
+    return false;
+  }),
+  repetition: t => sentences(t).some(s => {
+    const c = {};
+    for (const w of (s.toLowerCase().match(/[a-z’']+/g)||[])){
+      if (w.length<3 || ["the","and","that","for","with","but","not","are","was"].includes(w)) continue;
+      c[w] = (c[w]||0)+1; if (c[w]>=3) return true;
+    }
+    return false;
+  }),
+  question: t => /\?/.test(t),
+  firstPerson: t => /\bI\b/.test(t),
+  inclusive: t => (String(t).match(/\b(we|us|our|ours)\b/gi)||[]).length >= 2,
+  directAddress: t => /\b(you|your|yours)\b/i.test(t),
+  shortSentence: t => sentences(t).some(s => { const n=words(s); return n>0 && n<=6; }),
+  longSentence: t => sentences(t).some(s => words(s) >= 30),
+  quotedVoice: t => /[“"][^”"]{2,}[”"]/.test(t),
+  alliteration: t => {
+    const w = (String(t).toLowerCase().match(/[a-z’']+/g)||[]).filter(x=>x.length>3);
+    for (let i=0;i+2<w.length;i++){
+      const L = w[i][0]; if ("aeiou".includes(L)) continue;
+      let n = 1;
+      for (let j=i+1;j<Math.min(w.length,i+5);j++) if (w[j][0]===L) n++;
+      if (n>=3) return true;
+    }
+    return false;
+  }
+};
+const isManual = k => !DETECT[k];
+
+/* ---------- router ---------- */
+function route(){
+  const h = location.hash.replace(/^#\/?/,"");
+  const [page,id] = h.split("/");
+  document.querySelectorAll("[data-nav]").forEach(a=>a.removeAttribute("aria-current"));
+  if (page==="speech" && byId[id]) renderSpeech(byId[id]);
+  else if (page==="portfolio"){ renderPortfolio(); mark("portfolio"); }
+  else if (page==="guide"){ renderGuide(); mark("guide"); }
+  else { renderHome(); mark("home"); }
+  updateBar();
+  window.scrollTo(0,0);
+}
+function mark(n){ const a=document.querySelector(`[data-nav="${n}"]`); if(a) a.setAttribute("aria-current","page"); }
+window.addEventListener("hashchange", route);
+
+/* ---------- home ---------- */
+function renderHome(){
+  const h = SPEECHES[Math.floor(Math.random()*SPEECHES.length)];
+  const women = SPEECHES.filter(s=>s.woman).length;
+  app.innerHTML = `
+  <section class="hero">
+    <blockquote class="hero-q"><p>${esc(h.hero)}</p><footer>${esc(h.speaker)}, ${h.year}</footer></blockquote>
+    <div class="hero-side">
+      <p class="lede">Twelve American speeches, 1920 to 2020. Read the room, judge the choices, then write your own.</p>
+      <a class="btn primary" href="#/speech/${h.id}">Analyze this speech</a>
+      <a class="btn" href="#/guide">How to play</a>
+    </div>
+  </section>
+  <section class="section">
+    <h2>A century of speeches</h2>
+    <p class="muted">Each speech has four rounds worth up to 100 points. ${women} of the ${SPEECHES.length} speakers are women.</p>
+    <div class="legend"><span class="lw">Woman speaker</span><span>Man speaker</span></div>
+    <ol class="timeline">
+      ${SPEECHES.map(s=>`
+      <li class="${s.woman?"w":""}">
+        <a class="tl" href="#/speech/${s.id}">
+          <span class="yr">${s.year}</span>
+          <span class="who">${esc(s.speaker)}</span>
+          <span class="ttl">${esc(s.title)}</span>
+          <span class="segs" aria-hidden="true">${[0,1,2,3].map(r=>`<i class="${roundDone(s,r)?"on":""}"></i>`).join("")}</span>
+          <span class="pts">${speechScore(s)} / 100</span>
+        </a>
+      </li>`).join("")}
+    </ol>
+  </section>`;
 }
 
-/* ---------- Events ---------- */
-$('#rail').addEventListener('click', e => {
-  const b = e.target.closest('button[data-id]'); if (!b) return;
-  cur = b.dataset.id; if (tab==='portfolio') tab='situation'; imitTopic=''; renderAll();
-  if (matchMedia('(max-width:820px)').matches) $('#stage').scrollIntoView({behavior:'smooth',block:'start'});
-});
-$('#tabs').addEventListener('click', e => {
-  const b = e.target.closest('button[data-tab]'); if (!b) return;
-  tab = b.dataset.tab; renderTabs(); renderPanel();
-});
-$('#tabs').addEventListener('keydown', e => {
-  if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
-  const bs=[...document.querySelectorAll('#tabs button')]; let i=bs.findIndex(b=>b.dataset.tab===tab);
-  i = (i + (e.key==='ArrowRight'?1:-1) + bs.length) % bs.length; tab=bs[i].dataset.tab; renderTabs(); renderPanel(); bs[i].focus();
-});
-$('#panel').addEventListener('click', e => {
-  const s = sp();
-  const a = e.target.closest('button[data-sit]');
-  if (a){
-    const d=a.dataset.sit, v=a.dataset.v, ok = v===s.situation[d].a;
-    (S.sit[s.id] ||= {})[d] = {ok, pick:v}; save();
-    if (ok) award(10,'Situation mapped.'); else toast('Not quite—read why below.');
-    renderPanel(); renderRail(); return;
-  }
-  const c = e.target.closest('button[data-ch]');
-  if (c){
-    const i=+c.dataset.ch, j=+c.dataset.j, ok = !!s.choices[i].opts[j].ok;
-    (S.ch[s.id] ||= {})[i] = {ok, pick:j}; save();
-    if (ok) award(15,'Sharp reading.'); else toast('Not quite—compare the feedback.');
-    renderPanel(); renderRail();
-  }
-});
+/* ---------- speech page ---------- */
+function excerptHTML(sp){
+  const qs = questions(sp).flat().filter(q=>q.l);
+  return sp.excerpt.map(p=>{
+    if (p==="…") return `<p class="gap" aria-label="Text omitted">[…]</p>`;
+    let html = esc(p);
+    for (const q of qs){
+      const needle = esc(q.l);
+      if (html.includes(needle)) html = html.replace(needle, `<mark data-q="${q.id}">${needle}</mark>`);
+    }
+    return `<p>${html}</p>`;
+  }).join("");
+}
 
-$('#pts').textContent = S.pts;
-renderAll();
+function renderSpeech(sp){
+  const cur = UI.round[sp.id] ?? 0;
+  app.innerHTML = `
+  <a class="back" href="#/">← All speeches</a>
+  <header class="sp-head">
+    <p class="sp-meta"><span class="yr-badge">${sp.year}</span>${esc(sp.speaker)}</p>
+    <h1>${esc(sp.title)}</h1>
+    <p class="ctx">${esc(sp.context)}</p>
+  </header>
+  <div class="sp-grid">
+    <aside class="excerpt" id="excerpt" aria-label="Speech excerpt">${excerptHTML(sp)}<p class="src">${esc(sp.source)}</p></aside>
+    <section class="work">
+      <div class="rounds" role="tablist" aria-label="Rounds">
+        ${ROUNDS.map((r,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===cur}" data-r="${i}" class="${roundDone(sp,i)?"done":""}"><span class="rn">${i+1}</span>${r}</button>`).join("")}
+      </div>
+      <div id="panel" role="tabpanel"></div>
+    </section>
+  </div>`;
+  app.querySelectorAll(".rounds button").forEach(b=>b.addEventListener("click",()=>{ UI.round[sp.id]=+b.dataset.r; renderSpeech(sp); document.querySelector(".rounds").scrollIntoView({block:"nearest"}); }));
+  renderPanel(sp, cur);
+}
+
+function refreshTabs(sp){
+  document.querySelectorAll(".rounds button").forEach(b=>b.classList.toggle("done", roundDone(sp,+b.dataset.r)));
+  updateBar();
+}
+
+function mcqHTML(sp,q){
+  const key = sp.id+":"+q.id, a = ans(sp,q.id);
+  const ord = order(q.o.length, hash(key));
+  return `
+  <article class="q ${a.done?"is-done":""}" data-qid="${q.id}">
+    <h3 class="q-label">${esc(q.label)}</h3>
+    ${q.l?`<blockquote class="q-line">${esc(q.l)}</blockquote>`:""}
+    <p class="q-text">${esc(q.q)}</p>
+    <div class="opts">
+      ${ord.map(i=>`<button class="opt ${a.done&&i===0?"right":""} ${a.wrong.includes(i)?"wrong":""}" data-i="${i}" ${(a.done||a.wrong.includes(i))?"disabled":""}>${esc(q.o[i])}</button>`).join("")}
+    </div>
+    <div class="fb" aria-live="polite">${a.done
+      ? `<p><span class="ok">Correct, +${a.pts} points.</span> ${esc(q.w)}</p>`
+      : (a.wrong.length ? `<p><span class="no">Not quite.</span> Reread the passage and try again. Each miss lowers the points for this question.</p>` : "")}</div>
+  </article>`;
+}
+
+function nextBtn(sp,r){
+  if (r>=3) return "";
+  return `<div class="row"><button class="btn" id="nextRound">Go to round ${r+2}: ${ROUNDS[r+1]}</button></div>`;
+}
+
+function renderPanel(sp,r){
+  const panel = document.getElementById("panel");
+  document.querySelectorAll("#excerpt mark").forEach(m=>m.classList.remove("on"));
+  if (r===3) return renderLab(sp, panel);
+  const qs = questions(sp)[r];
+  const intro = [
+    "Start with the rhetorical situation. Identify the speaker’s persona, the situation, the audience, and the intent. First-try answers earn 10 points, second tries 5, later tries 2.",
+    "Every line is a choice. Decide what the highlighted choice does, then evaluate whether it works for this audience.",
+    "Zoom in on individual words (diction) and how sentences are built (syntax)."
+  ][r];
+  let html = `<p class="panel-intro">${intro}</p>` + qs.map(q=>mcqHTML(sp,q)).join("");
+  if (r===1){
+    const e = S.evals[sp.id] || {text:"",pts:0};
+    html += `
+    <article class="q ${e.pts?"is-done":""}">
+      <h3 class="q-label">Evaluate</h3>
+      <p class="q-text">Was this choice effective for this audience and situation? Defend your judgment in two or three sentences, pointing to specific words. (10 points for 25+ words)</p>
+      <textarea id="evalText" rows="4" aria-label="Your evaluation">${esc(e.text)}</textarea>
+      <div class="meter"><span id="evalWc">${words(e.text)} words</span><span></span></div>
+      <div class="row"><button class="btn primary" id="saveEval">Save evaluation</button><span class="msg" id="evalMsg">${e.pts?`Saved, +${e.pts} points.`:""}</span></div>
+    </article>`;
+  }
+  html += nextBtn(sp,r);
+  panel.innerHTML = html;
+  qs.forEach(q=>{ const m=document.querySelector(`#excerpt mark[data-q="${q.id}"]`); if(m) m.classList.add("on"); });
+
+  panel.querySelectorAll(".q[data-qid]").forEach(card=>{
+    const q = qs.find(x=>x.id===card.dataset.qid);
+    card.querySelectorAll(".opt").forEach(btn=>btn.addEventListener("click",()=>{
+      const key = sp.id+":"+q.id, a = ans(sp,q.id);
+      if (a.done) return;
+      const i = +btn.dataset.i;
+      if (i===0){ a.done = true; a.pts = a.tries===0?10:a.tries===1?5:2; }
+      else { a.tries++; if(!a.wrong.includes(i)) a.wrong.push(i); }
+      S.ans[key] = a; save();
+      card.outerHTML = mcqHTML(sp,q);
+      renderPanel(sp,r);
+      refreshTabs(sp);
+      const again = document.querySelector(`.q[data-qid="${q.id}"] .fb`);
+      if (again) again.scrollIntoView({block:"nearest"});
+    }));
+  });
+
+  if (r===1){
+    const ta = document.getElementById("evalText");
+    ta.addEventListener("input",()=>{
+      document.getElementById("evalWc").textContent = words(ta.value)+" words";
+      S.evals[sp.id] = {...(S.evals[sp.id]||{pts:0}), text:ta.value}; save();
+    });
+    document.getElementById("saveEval").addEventListener("click",()=>{
+      const n = words(ta.value);
+      const pts = n>=25 ? 10 : 0;
+      const prev = S.evals[sp.id]?.pts||0;
+      S.evals[sp.id] = {text:ta.value, pts:Math.max(prev,pts), saved:new Date().toISOString()}; save();
+      document.getElementById("evalMsg").textContent = pts ? `Saved, +${Math.max(prev,pts)} points.` : `Saved. Write at least 25 words to earn points (you have ${n}).`;
+      refreshTabs(sp);
+    });
+  }
+  const nb = document.getElementById("nextRound");
+  if (nb) nb.addEventListener("click",()=>{ UI.round[sp.id]=r+1; renderSpeech(sp); document.querySelector(".rounds").scrollIntoView({block:"start"}); });
+}
+
+/* ---------- imitation lab ---------- */
+function bars(t, cls){
+  const s = sentences(t).map(words);
+  if (!s.length) return `<div class="bars ${cls}"><span class="empty">Start writing to see your rhythm.</span></div>`;
+  return `<div class="bars ${cls}">${s.slice(0,40).map(n=>`<i style="height:${Math.max(6,Math.min(100,n/45*100))}%" title="${n} words"></i>`).join("")}</div>`;
+}
+function renderLab(sp, panel){
+  const w = S.write[sp.id] || {twist:0, text:"", refl:"", manual:[], pts:0};
+  const original = sp.excerpt.filter(p=>p!=="…").join(" ");
+  const m = sp.model, mt = sp.twists[m.twist];
+  panel.innerHTML = `
+  <p class="panel-intro">Imitate the speaker’s moves while changing one condition: a new audience, situation, or persona. Up to 20 points: 15 for a draft of 60+ words, 5 for a reflection of 15+ words.</p>
+  <fieldset style="border:0;padding:0;margin:0">
+    <legend class="q-label" style="margin-bottom:8px">Choose your twist</legend>
+    <div class="twists">
+      ${sp.twists.map((t,i)=>`<label class="twist"><input type="radio" name="tw" value="${i}" ${i===w.twist?"checked":""}><span class="tw-kind">New ${t.k.toLowerCase()}</span><span class="tw-text">${esc(t.t)}</span></label>`).join("")}
+    </div>
+  </fieldset>
+  <div class="lab-grid">
+    <div>
+      <label class="field" for="draft">Your imitation</label>
+      <textarea id="draft" rows="11" placeholder="Borrow the structure. Change the world it lives in.">${esc(w.text)}</textarea>
+      <div class="meter"><span id="wc">${words(w.text)} words</span><span id="sc">${sentences(w.text).length} sentences</span></div>
+      <div class="cadence">
+        <h4>Cadence</h4>
+        <p>Each bar is one sentence; taller bars are longer sentences. Compare your rhythm with the original’s.</p>
+        <div class="cad-row"><span>Original</span>${bars(original,"orig")}</div>
+        <div class="cad-row"><span>Yours</span><div id="cadYou">${bars(w.text,"you")}</div></div>
+      </div>
+      <label class="field" for="refl">Reflection: Which move did you borrow, and what effect do you want it to have on your new audience?</label>
+      <textarea id="refl" rows="4">${esc(w.refl)}</textarea>
+      <div class="row"><button class="btn primary" id="saveW">Save to portfolio</button><span class="msg" id="saveMsg">${w.pts?`Saved, ${w.pts} points.`:""}</span></div>
+    </div>
+    <aside class="check" aria-label="Style checklist">
+      <h4>Style checklist</h4>
+      <ul id="feats">
+        ${sp.features.map((f,i)=>{
+          const manual = isManual(f.k);
+          return `<li class="${manual?"manual":"auto"}" data-i="${i}"><label><input type="checkbox" ${manual?"":"disabled"} ${manual&&w.manual?.includes(i)?"checked":""}><span><strong>${esc(f.label)}${manual?"":`<span class="tag">auto</span>`}</strong><em>${esc(f.tip)}</em></span></label></li>`;
+        }).join("")}
+      </ul>
+      <p class="muted small" style="margin:12px 0 0">Items marked auto light up when the lab spots them in your draft. Check the others yourself once you’ve used them.</p>
+    </aside>
+  </div>
+  <div id="modelBox">${w.pts ? modelHTML(m,mt) : `<p class="locked">Save your draft to unlock a model imitation.</p>`}</div>`;
+
+  const draft = panel.querySelector("#draft"), refl = panel.querySelector("#refl");
+  const persist = () => {
+    const cur = S.write[sp.id] || {pts:0};
+    S.write[sp.id] = {...cur, twist:+(panel.querySelector('input[name=tw]:checked')?.value||0), text:draft.value, refl:refl.value,
+      manual:[...panel.querySelectorAll("#feats li.manual input:checked")].map(x=>+x.closest("li").dataset.i)};
+    save();
+  };
+  const detect = () => {
+    const t = draft.value;
+    panel.querySelectorAll("#feats li.auto").forEach(li=>{
+      const f = sp.features[+li.dataset.i];
+      const hit = DETECT[f.k](t);
+      li.classList.toggle("hit", hit);
+      li.querySelector("input").checked = hit;
+    });
+    panel.querySelector("#wc").textContent = words(t)+" words";
+    panel.querySelector("#sc").textContent = sentences(t).length+" sentences";
+    panel.querySelector("#cadYou").innerHTML = bars(t,"you");
+  };
+  detect();
+  draft.addEventListener("input",()=>{ detect(); persist(); });
+  refl.addEventListener("input",persist);
+  panel.querySelectorAll('input[name=tw]').forEach(x=>x.addEventListener("change",persist));
+  panel.querySelectorAll("#feats li.manual input").forEach(x=>x.addEventListener("change",persist));
+  panel.querySelector("#saveW").addEventListener("click",()=>{
+    persist();
+    const dw = words(draft.value), rw = words(refl.value);
+    const pts = (dw>=60?15:0) + (rw>=15?5:0);
+    const cur = S.write[sp.id];
+    cur.pts = Math.max(cur.pts||0, pts);
+    cur.saved = new Date().toISOString();
+    save();
+    const missing = [];
+    if (dw<60) missing.push(`draft needs ${60-dw} more words`);
+    if (rw<15) missing.push(`reflection needs ${15-rw} more words`);
+    panel.querySelector("#saveMsg").textContent = `Saved, ${cur.pts} of 20 points.` + (missing.length?` To earn the rest: ${missing.join("; ")}.`:"");
+    panel.querySelector("#modelBox").innerHTML = modelHTML(sp.model, sp.twists[sp.model.twist]);
+    refreshTabs(sp);
+  });
+}
+function modelHTML(m,t){
+  return `<details class="model"><summary>See a model imitation (new ${esc(t.k.toLowerCase())})</summary>
+    <p class="muted small" style="margin:8px 0 0">${esc(t.t)}</p>
+    <p class="m-text">${esc(m.t)}</p>
+    <p class="muted small">Compare: which moves did the model keep exactly, and which did it adapt for the new context?</p></details>`;
+}
+
+/* ---------- portfolio ---------- */
+function portfolioText(){
+  const lines = [`Speechcraft portfolio${S.name?` — ${S.name}`:""}`, `Score: ${total()} / 1200 (${rankFor(total())})`, `Exported ${new Date().toLocaleString()}`, ""];
+  for (const sp of SPEECHES){
+    const w = S.write[sp.id], e = S.evals[sp.id];
+    if (!(w?.text||e?.text)) continue;
+    lines.push("=".repeat(60), `${sp.speaker}, “${sp.title}” (${sp.year})`, "");
+    if (e?.text){ lines.push("EVALUATION OF A CHOICE", e.text.trim(), ""); }
+    if (w?.text){
+      const t = sp.twists[w.twist||0];
+      lines.push(`IMITATION — new ${t.k.toLowerCase()}: ${t.t}`, w.text.trim(), "");
+      if (w.refl) lines.push("REFLECTION", w.refl.trim(), "");
+    }
+  }
+  return lines.join("\n");
+}
+function renderPortfolio(){
+  const items = SPEECHES.filter(sp => S.write[sp.id]?.text || S.evals[sp.id]?.text);
+  app.innerHTML = `
+  <div class="page">
+    <h1>Portfolio</h1>
+    <p class="muted">Your evaluations and imitations are saved in this browser. Download them to turn them in.</p>
+    <div class="row">
+      <label for="nm" class="small" style="font-weight:600">Your name</label>
+      <input type="text" id="nm" value="${esc(S.name)}" placeholder="First and last name">
+    </div>
+    <div class="row">
+      <button class="btn primary" id="dl" ${items.length?"":"disabled"}>Download as text file</button>
+      <button class="btn" id="cp" ${items.length?"":"disabled"}>Copy all</button>
+      <span class="msg" id="pmsg"></span>
+    </div>
+    ${items.length ? items.map(sp=>{
+      const w = S.write[sp.id], e = S.evals[sp.id];
+      const t = w ? sp.twists[w.twist||0] : null;
+      return `<section class="entry">
+        <h3><a href="#/speech/${sp.id}">${esc(sp.speaker)}, ${esc(sp.title)}</a></h3>
+        <p class="meta">${sp.year} · ${speechScore(sp)} / 100 points</p>
+        ${e?.text?`<p class="q-label">Evaluation</p><p class="body">${esc(e.text)}</p>`:""}
+        ${w?.text?`<p class="q-label">Imitation: new ${esc(t.k.toLowerCase())}</p><p class="body">${esc(w.text)}</p>${w.refl?`<p class="refl">${esc(w.refl)}</p>`:""}`:""}
+      </section>`;}).join("")
+    : `<div class="empty-state"><p style="margin:0 0 12px">Nothing here yet. Finish round 2 or round 4 of any speech and your writing will appear here.</p><a class="btn primary" href="#/">Choose a speech</a></div>`}
+    <div class="entry">
+      <button class="btn danger" id="reset">Reset all progress</button>
+      <p class="muted small">This erases scores and writing saved in this browser. Download your portfolio first.</p>
+    </div>
+  </div>`;
+  document.getElementById("nm").addEventListener("input",e=>{ S.name=e.target.value; save(); });
+  const dl = document.getElementById("dl");
+  if (dl) dl.addEventListener("click",()=>{
+    const blob = new Blob([portfolioText()],{type:"text/plain"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `speechcraft-portfolio${S.name?"-"+S.name.trim().replace(/\s+/g,"-").toLowerCase():""}.txt`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    document.getElementById("pmsg").textContent = "Downloaded.";
+  });
+  const cp = document.getElementById("cp");
+  if (cp) cp.addEventListener("click",async()=>{
+    try { await navigator.clipboard.writeText(portfolioText()); document.getElementById("pmsg").textContent = "Copied to clipboard."; }
+    catch(e){ document.getElementById("pmsg").textContent = "Copying isn’t allowed here. Use Download instead."; }
+  });
+  document.getElementById("reset").addEventListener("click",()=>{
+    if (confirm("Erase all scores and writing saved in this browser?")){
+      S = {name:S.name, ans:{}, write:{}, evals:{}}; save(); renderPortfolio(); updateBar();
+    }
+  });
+}
+
+/* ---------- guide ---------- */
+function renderGuide(){
+  app.innerHTML = `
+  <div class="page">
+    <h1>How to play</h1>
+    <p>Pick any speech on the timeline. Each one has four rounds, and you can move between them freely.</p>
+    <ol class="steps">
+      <li><strong>Read the room (40 pts).</strong> Identify the persona, situation, audience, and intent.</li>
+      <li><strong>Choices and effects (20 pts).</strong> Analyze a key rhetorical choice, then write a short evaluation of whether it works.</li>
+      <li><strong>Diction and syntax (20 pts).</strong> Explain the effect of specific word choices and sentence structures.</li>
+      <li><strong>Imitation lab (20 pts).</strong> Write your own passage using the speaker’s moves for a new audience, situation, or persona, then reflect on your choices.</li>
+    </ol>
+    <p>Multiple-choice questions pay 10 points on the first try, 5 on the second, and 2 after that. The highlighted line in the excerpt shows which passage a question is about. Ranks rise from Listener to Note-taker, Speechwriter, Orator, and Rhetor.</p>
+
+    <h2 style="margin-top:36px">Terms you’ll meet</h2>
+    <dl class="gloss">
+      <dt>Alliteration</dt><dd>Repeated initial consonant sounds. <em>“the dignity of man and the destiny of democracy”</em></dd>
+      <dt>Allusion</dt><dd>A reference to a well-known text, event, or figure. <em>“Four Horsemen of Calumny”</em></dd>
+      <dt>Anadiplosis</dt><dd>Ending one phrase with the word that begins the next. <em>“asks for action, and action now”</em></dd>
+      <dt>Anaphora</dt><dd>Repeating the opening words of successive clauses. <em>“So it was at… So it was…”</em></dd>
+      <dt>Antithesis</dt><dd>Contrasting ideas in balanced structure. <em>“a day to begin with, not a day to end with”</em></dd>
+      <dt>Asyndeton</dt><dd>Leaving out conjunctions in a series. <em>“nameless, unreasoning, unjustified terror”</em></dd>
+      <dt>Chiasmus</dt><dd>Reversing the order of terms (A-B / B-A). <em>“ask not what your country can do for you—ask what you can do for your country”</em></dd>
+      <dt>Ethos</dt><dd>Appeal based on the speaker’s credibility or character.</dd>
+      <dt>Extended metaphor</dt><dd>A comparison developed across several phrases. <em>soil, roots, nourished</em></dd>
+      <dt>Litotes</dt><dd>Understatement through negation. <em>“no stranger to race prejudice”</em></dd>
+      <dt>Oxymoron / paradox</dt><dd>Contradictory terms that reveal a truth. <em>“privilege of helplessness”</em></dd>
+      <dt>Parallelism</dt><dd>Similar grammatical structure across phrases or clauses.</dd>
+      <dt>Tricolon</dt><dd>A series of three parallel elements. <em>“whole; complete; total”</em></dd>
+    </dl>
+
+    <h2 style="margin-top:36px">For teachers</h2>
+    <p>The excerpts come from U.S. government records and archives (presidential addresses, the Congressional Record, State Department and White House publications) or from works published before 1929. Seven of the twelve speakers are women.</p>
+    <p>Student progress and writing are stored only in each student’s browser, so nothing is sent anywhere. Students turn work in from the Portfolio page by downloading a text file or copying it into your LMS. Clearing browser data or switching devices starts them fresh.</p>
+    <p>To add a speech, copy one entry in the <code>SPEECHES</code> list near the top of the script. In every multiple-choice item, put the correct answer first; options are shuffled on screen.</p>
+  </div>`;
+}
+
+route();
 </script>
 </body>
 </html>
